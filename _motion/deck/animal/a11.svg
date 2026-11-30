@@ -1,0 +1,120 @@
+<svg data-title="혈액" data-conclusion="혈장은 물질을, 적혈구는 산소를 나르고, 백혈구는 몸을 지키고, 혈소판은 피를 굳힌다.">
+  <!-- 윗줄: 혈액 = 혈장 + 혈구 -->
+  <text x="50" y="166" font-size="26" fill="#203b39"><tspan font-weight="700">혈액</tspan> = <tspan font-weight="700">혈장</tspan>(액체 성분) + <tspan font-weight="700">혈구</tspan>(세포 성분)</text>
+  <text x="50" y="203" font-size="23" fill="#203b39"><tspan font-weight="700">혈장</tspan>: 대부분 물. 영양소, 이산화 탄소, 노폐물을 운반한다.</text>
+
+  <!-- 가라앉힌 혈액(시험관) -->
+  <g id="a11-tube">
+    <path d="M478 150H504V198A13 13 0 0 1 478 198Z" fill="#f6eed8"/>
+    <path d="M478 177H504V198A13 13 0 0 1 478 198Z" fill="#bd4c53"/>
+    <path d="M478 177H504" stroke="#f3efe6" stroke-width="2"/>
+    <path d="M476 138V198A15 15 0 0 0 506 198V138" fill="none" stroke="#65777a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M509 163h8M509 190h8" stroke="#65777a" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="521" y="170" font-size="20" fill="#344a48">혈장</text>
+    <text x="521" y="197" font-size="20" fill="#344a48">혈구</text>
+  </g>
+
+  <!-- 크기·수 비교 -->
+  <rect x="604" y="140" width="254" height="72" rx="10" fill="#f6eed8" stroke="#e8c47b" stroke-width="2"/>
+  <text x="620" y="169" font-size="22" fill="#203b39"><tspan font-weight="700">크기</tspan>: 백혈구 &gt; 적혈구 &gt; 혈소판</text>
+  <text x="620" y="199" font-size="22" fill="#203b39"><tspan font-weight="700">수</tspan>: 적혈구 &gt; 혈소판 &gt; 백혈구</text>
+
+  <!-- 혈구 표 -->
+  <g id="a11-table">
+    <path d="M58 224H848A10 10 0 0 1 858 234V256H48V234A10 10 0 0 1 58 224Z" fill="#f6dcd3"/>
+    <rect x="48" y="224" width="810" height="221" rx="10" fill="none" stroke="#c1cccc" stroke-width="1.2"/>
+    <path d="M48 256H858M48 319H858M48 382H858M262 224V445M522 224V445" stroke="#c1cccc" stroke-width="1"/>
+    <text x="155" y="248" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">혈구</text>
+    <text x="392" y="248" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">특징</text>
+    <text x="690" y="248" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">하는 일</text>
+
+    <!-- 적혈구 -->
+    <text x="212" y="296" font-size="25" fill="#bd4c53" font-weight="700" text-anchor="middle">적혈구</text>
+    <text x="278" y="281" font-size="22" fill="#203b39">가운데가 오목한 원반, 핵 없음</text>
+    <text x="278" y="309" font-size="22" fill="#203b39">혈구 중 수가 가장 많다.</text>
+    <text x="538" y="281" font-size="22" fill="#203b39">헤모글로빈(붉은 색소)으로</text>
+    <text x="538" y="309" font-size="22" fill="#203b39">산소를 운반한다.</text>
+
+    <!-- 백혈구 -->
+    <text x="212" y="359" font-size="25" fill="#886496" font-weight="700" text-anchor="middle">백혈구</text>
+    <text x="278" y="344" font-size="22" fill="#203b39">모양이 일정하지 않음, 핵 있음</text>
+    <text x="278" y="372" font-size="22" fill="#203b39">혈구 중 가장 크다.</text>
+    <text x="538" y="358" font-size="22" fill="#203b39">몸에 들어온 세균을 없앤다.</text>
+
+    <!-- 혈소판 -->
+    <text x="212" y="422" font-size="25" fill="#936951" font-weight="700" text-anchor="middle">혈소판</text>
+    <text x="278" y="407" font-size="22" fill="#203b39">모양이 일정하지 않음, 핵 없음</text>
+    <text x="278" y="435" font-size="22" fill="#203b39">혈구 중 가장 작다.</text>
+    <text x="538" y="421" font-size="22" fill="#203b39">상처에서 혈액을 굳혀 출혈을 막는다.</text>
+  </g>
+
+  <!-- 적혈구 그림: 위에서 본 모양 + 옆에서 본 모양 -->
+  <g id="a11-rbc">
+    <circle cx="88" cy="288" r="19" fill="#e48a88" stroke="#bd4c53" stroke-width="1.8"/>
+    <circle cx="88" cy="288" r="8.5" fill="#f2b7af"/>
+    <path d="M136 269C145 269 146 280 140 288C146 296 145 307 136 307C127 307 126 296 132 288C126 280 127 269 136 269Z" fill="#e48a88" stroke="#bd4c53" stroke-width="1.6"/>
+  </g>
+
+  <!-- 백혈구 그림: 세균을 삼킴 -->
+  <g id="a11-wbc">
+    <g transform="translate(86 350) scale(0.82)">
+      <path d="M-27-6Q-28-21-14-25Q-5-36 6-27Q26-29 29-10Q39 4 25 15Q23 32 5 27Q-13 34-22 19Q-36 12-27-6Z" fill="#e6e0ef" stroke="#886496" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-21 0Q-22-10-13-12Q-6-16-2-8Q5-9 7-1Q8 6-1 8Q-9 18-13 9Q-23 11-21 0Z" fill="#a191ae" stroke="#886496" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="15" cy="6" r="9" fill="#f6f3fa" stroke="#b7a6c4" stroke-width="1"/>
+    </g>
+    <rect x="94" y="350" width="12" height="6" rx="3" fill="#b9cf7a" stroke="#66812f" stroke-width="1.2" transform="rotate(-25 100 353)"/>
+    <rect x="128" y="329" width="14" height="7" rx="3.5" fill="#b9cf7a" stroke="#66812f" stroke-width="1.2" transform="rotate(35 135 332.5)"/>
+  </g>
+
+  <!-- 혈소판 그림: 상처에 모임 -->
+  <g id="a11-plt">
+    <rect x="56" y="396" width="96" height="30" fill="#f6eed8"/>
+    <path d="M56 396H152M56 426H97M115 426H152" fill="none" stroke="#c6a881" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M97 426l3 5M115 426l-3 5" fill="none" stroke="#c6a881" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M99 420l4-3 4 1 1 4-3 3-4-1Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M107 425l3-4 4 0 2 4-3 3-4 0Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M100 428l4-2 3 2-1 4-4 1-3-2Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M108 414l4-2 4 2-1 4-4 1-3-2Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M110 430l4-2 3 3-2 3-4 0Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M70 407l4-2 3 2-1 4-4 0Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M134 410l4-3 4 2-1 4-4 1Z" fill="#e8c79c" stroke="#936951" stroke-width="1.1" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 헤모글로빈 -->
+  <text x="50" y="482" font-size="23" fill="#bd4c53" font-weight="700">헤모글로빈은</text>
+  <text x="50" y="514" font-size="21" fill="#203b39">산소가 많은 곳(허파)에서 산소와 결합하고,</text>
+  <text x="50" y="543" font-size="21" fill="#203b39">산소가 적은 곳(조직)에서 산소를 내놓는다.</text>
+
+  <g id="a11-hb">
+    <!-- 허파 쪽 -->
+    <path d="M412 478Q394 466 384 486Q368 494 376 512Q370 532 390 538Q404 552 420 542Q440 548 446 530Q458 514 446 498Q446 478 428 478Q420 472 412 478Z" fill="#e2eff3" stroke="#386c88" stroke-width="2" stroke-linejoin="round"/>
+    <text x="412" y="503" font-size="20" fill="#386c88" font-weight="700" text-anchor="middle">허파</text>
+    <circle cx="396" cy="522" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="410" cy="530" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="425" cy="521" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="436" cy="533" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <!-- 혈관 -->
+    <path d="M448 500H722V540H448Z" fill="#f6eed8"/>
+    <path d="M448 500H722M448 540H722" fill="none" stroke="#c6a881" stroke-width="2" stroke-linecap="round"/>
+    <path d="M556 520h44m-8-6l8 6-8 6" fill="none" stroke="#65777a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 산소와 결합한 적혈구 -->
+    <ellipse cx="500" cy="522" rx="17" ry="11" fill="#e48a88" stroke="#bd4c53" stroke-width="1.8"/>
+    <ellipse cx="500" cy="522" rx="7.5" ry="4" fill="#f2b7af"/>
+    <circle cx="488" cy="510" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="501" cy="507" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="514" cy="511" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <!-- 산소를 내놓는 적혈구 -->
+    <ellipse cx="664" cy="524" rx="17" ry="11" fill="#e48a88" stroke="#bd4c53" stroke-width="1.8"/>
+    <ellipse cx="664" cy="524" rx="7.5" ry="4" fill="#f2b7af"/>
+    <path d="M680 514l20-10m-8-1l8 1-4 7" fill="none" stroke="#386c88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 조직세포 -->
+    <path d="M730 520Q728 494 752 488Q770 478 790 490Q812 494 812 518Q816 540 794 548Q774 560 752 550Q730 546 730 520Z" fill="#e7f1eb" stroke="#28695f" stroke-width="2" stroke-linejoin="round"/>
+    <text x="771" y="512" font-size="19" fill="#28695f" font-weight="700" text-anchor="middle">조직</text>
+    <circle cx="757" cy="530" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <circle cx="772" cy="538" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <ellipse cx="791" cy="530" rx="8" ry="6.5" fill="#b9d6be" stroke="#55815b" stroke-width="1.3"/>
+    <!-- 범례 -->
+    <circle cx="830" cy="473" r="4.5" fill="#dcecf5" stroke="#386c88" stroke-width="1.5"/>
+    <text x="824" y="480" font-size="19" fill="#386c88" text-anchor="end">산소</text>
+  </g>
+</svg>

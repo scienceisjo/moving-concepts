@@ -1,0 +1,102 @@
+<svg data-title="동물과 에너지" data-conclusion="네 기관계가 함께 일해 세포가 에너지를 얻는다.">
+  <!-- 물음 -->
+  <text x="60" y="170" font-size="28" fill="#203b39" font-weight="700">밥 한 숟가락과 숨 한 번이 어떻게 근육을 움직일까?</text>
+
+  <!-- 순환계 상자(가운데) -->
+  <rect id="hub" x="352" y="203" width="136" height="264" rx="16" fill="#fbefe9" stroke="#c98e7d" stroke-width="2"/>
+  <g id="heart" transform="translate(420 300) scale(0.8)">
+    <path d="M-8-26 Q-27-44-41-22 Q-61-3-40 23 Q-27 47 9 59 Q36 36 44 4 Q51-24 26-31 Q5-37-8-26Z" fill="#e9a091" stroke="#a35746" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-27-29 L-31-51 L-20-53 L-14-29 M5-26V-49 Q18-64 30-47L28-33" fill="none" stroke="#bd4c53" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-6 10Q-6-15 24-13 Q32-12 42-21" fill="none" stroke="#404a77" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-19 0 Q-17 25 6 47" fill="none" stroke="#a35746" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="420" y="398" font-size="26" fill="#203b39" font-weight="700" text-anchor="middle">순환계</text>
+  <text x="420" y="430" font-size="21" fill="#344a48" text-anchor="middle">심장·혈관</text>
+
+  <!-- 소화계: 밥 -->
+  <g id="rice" transform="translate(130 250) scale(0.9)">
+    <path d="M-49 3 Q-47-11-35-10 Q-30-24-17-17 Q-8-33 4-22 Q18-31 24-17 Q40-19 45-5 Q51-4 50 3Z" fill="#f6eed8" stroke="#966e2f" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-50 3 Q-46 27-21 42 L24 42 Q46 28 51 3Z" fill="#eef2f1" stroke="#65777a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-51 3 Q0 10 51 3" fill="none" stroke="#65777a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-27-8l7-3 m19-2l6 1 m14 1l7 2" fill="none" stroke="#966e2f" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <text x="130" y="318" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">소화계</text>
+
+  <!-- 호흡계: 허파 -->
+  <g id="lung" transform="translate(128 412) scale(0.78)">
+    <path d="M-5-61 H5 V-24 L25-6 L20-1 L0-17 L-21 0 L-26-5 L-5-24Z" fill="#eef2f1" stroke="#65777a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-12-25 Q-35-31-47-3 Q-62 24-55 41 Q-44 48-12 34 Q-4 27-7 10V-18Z" fill="#f6c5b7" stroke="#a35746" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M13-25 Q32-32 47-4 Q64 25 55 42 Q38 47 14 34 Q6 28 8 10V-18Z" fill="#f6c5b7" stroke="#a35746" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M0-20L-27 4l-8 18m7-16l-12 1M0-20L26 5l10 18m-10-17l13 2" fill="none" stroke="#65777a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="130" y="480" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">호흡계</text>
+
+  <!-- 근육세포 -->
+  <g id="muscle">
+    <path d="M680 250 C680 227 718 215 765 215 C812 215 850 227 850 250 C850 273 812 285 765 285 C718 285 680 273 680 250Z" fill="#f6c5b7" stroke="#a35746" stroke-width="2.2"/>
+    <ellipse cx="748" cy="250" rx="14" ry="9" fill="#e9a091" stroke="#a35746" stroke-width="1.5"/>
+    <rect x="782" y="232" width="30" height="14" rx="7" fill="#fff6e8" stroke="#894833" stroke-width="1.4"/>
+    <path d="M787 239 q3-5 6 0 q3 5 6 0 q3-5 6 0" fill="none" stroke="#894833" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="708" y="257" width="28" height="13" rx="6.5" fill="#fff6e8" stroke="#894833" stroke-width="1.4"/>
+    <path d="M713 263.5 q3-5 6 0 q3 5 6 0 q3-5 6 0" fill="none" stroke="#894833" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+  <text x="765" y="316" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">근육세포</text>
+  <text x="765" y="344" font-size="20" fill="#894833" text-anchor="middle">세포호흡 → 에너지</text>
+
+  <!-- 배설계: 콩팥·방광 -->
+  <g id="kidney" transform="translate(770 425) scale(0.42) translate(-642 -342)">
+    <g transform="translate(585 264) scale(0.78)">
+      <path d="M7-45 Q-22-53-37-23 Q-50 5-32 34 Q-13 55 6 38 Q20 23 9 14 Q-5 12-4 0 Q-1-10 13-10 Q25-28 7-45Z" fill="#f6c5b7" stroke="#a35746" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(699 264) scale(-0.78 0.78)">
+      <path d="M7-45 Q-22-53-37-23 Q-50 5-32 34 Q-13 55 6 38 Q20 23 9 14 Q-5 12-4 0 Q-1-10 13-10 Q25-28 7-45Z" fill="#f6c5b7" stroke="#a35746" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+    <path d="M588 268q17 25 21 87q1 17 20 34m66-121q-20 27-23 88q-1 14-20 33" fill="none" stroke="#966e2f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M618 383q22-11 46 0q18 11-2 30q-20 18-40-1q-20-18-4-29Z" fill="#f6eed8" stroke="#966e2f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M641 425v37" fill="none" stroke="#966e2f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="770" y="502" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">배설계</text>
+
+  <!-- 화살표: 소화계 → 순환계 (포도당) -->
+  <path d="M188 248 H338" fill="none" stroke="#28695f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M346 248 L335 242.5 L337.5 248 L335 253.5Z" fill="#28695f" stroke="#28695f" stroke-width="1" stroke-linejoin="round"/>
+  <text x="266" y="236" font-size="21" fill="#28695f" text-anchor="middle">포도당</text>
+
+  <!-- 호흡계 → 순환계 (산소), 순환계 → 호흡계 (이산화 탄소) -->
+  <path d="M190 398 H338" fill="none" stroke="#386c88" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M346 398 L335 392.5 L337.5 398 L335 403.5Z" fill="#386c88" stroke="#386c88" stroke-width="1" stroke-linejoin="round"/>
+  <text x="266" y="386" font-size="21" fill="#386c88" text-anchor="middle">산소</text>
+  <path d="M346 430 H198" fill="none" stroke="#a35746" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M190 430 L201 424.5 L198.5 430 L201 435.5Z" fill="#a35746" stroke="#a35746" stroke-width="1" stroke-linejoin="round"/>
+  <text x="266" y="458" font-size="21" fill="#a35746" text-anchor="middle">이산화 탄소</text>
+
+  <!-- 순환계 ↔ 근육세포 -->
+  <path d="M494 231 H668" fill="none" stroke="#28695f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M676 231 L665 225.5 L667.5 231 L665 236.5Z" fill="#28695f" stroke="#28695f" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M494 243 H668" fill="none" stroke="#386c88" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M676 243 L665 237.5 L667.5 243 L665 248.5Z" fill="#386c88" stroke="#386c88" stroke-width="1" stroke-linejoin="round"/>
+  <text x="585" y="217" font-size="20" text-anchor="middle"><tspan fill="#28695f">포도당</tspan><tspan fill="#65777a"> · </tspan><tspan fill="#386c88">산소</tspan></text>
+  <path d="M676 258 H502" fill="none" stroke="#a35746" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M494 258 L505 252.5 L502.5 258 L505 263.5Z" fill="#a35746" stroke="#a35746" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M676 270 H502" fill="none" stroke="#966e2f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M494 270 L505 264.5 L502.5 270 L505 275.5Z" fill="#966e2f" stroke="#966e2f" stroke-width="1" stroke-linejoin="round"/>
+  <text x="585" y="296" font-size="20" text-anchor="middle"><tspan fill="#a35746">이산화 탄소</tspan><tspan fill="#65777a"> · </tspan><tspan fill="#966e2f">노폐물</tspan></text>
+
+  <!-- 순환계 → 배설계 (요소) -->
+  <path d="M494 425 H710" fill="none" stroke="#966e2f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M718 425 L707 419.5 L709.5 425 L707 430.5Z" fill="#966e2f" stroke="#966e2f" stroke-width="1" stroke-linejoin="round"/>
+  <text x="600" y="413" font-size="21" fill="#966e2f" text-anchor="middle">요소</text>
+
+  <!-- 차례 -->
+  <text x="60" y="552" font-size="23" fill="#894833" font-weight="700">차례</text>
+  <rect x="122" y="527" width="66" height="34" rx="10" fill="#fbefe9" stroke="#e0b4a3" stroke-width="1.4"/>
+  <text x="155" y="551" font-size="22" fill="#203b39" text-anchor="middle">소화</text>
+  <rect x="200" y="527" width="66" height="34" rx="10" fill="#fbefe9" stroke="#e0b4a3" stroke-width="1.4"/>
+  <text x="233" y="551" font-size="22" fill="#203b39" text-anchor="middle">순환</text>
+  <rect x="278" y="527" width="66" height="34" rx="10" fill="#fbefe9" stroke="#e0b4a3" stroke-width="1.4"/>
+  <text x="311" y="551" font-size="22" fill="#203b39" text-anchor="middle">호흡</text>
+  <rect x="356" y="527" width="66" height="34" rx="10" fill="#fbefe9" stroke="#e0b4a3" stroke-width="1.4"/>
+  <text x="389" y="551" font-size="22" fill="#203b39" text-anchor="middle">배설</text>
+  <rect x="434" y="527" width="104" height="34" rx="10" fill="#fbefe9" stroke="#e0b4a3" stroke-width="1.4"/>
+  <text x="486" y="551" font-size="22" fill="#203b39" text-anchor="middle">세포호흡</text>
+</svg>

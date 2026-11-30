@@ -1,0 +1,110 @@
+<svg data-title="소화 과정 한눈에" data-conclusion="녹말은 포도당, 단백질은 아미노산, 지방은 지방산·모노글리세라이드로.">
+<rect x="45" y="136" width="815" height="36" fill="#f6dcd3"/>
+<rect x="145" y="172" width="130" height="100" fill="#f6eed8"/>
+<rect x="275" y="272" width="140" height="100" fill="#f6eed8"/>
+<rect x="415" y="372" width="280" height="100" fill="#f6eed8"/>
+<rect x="695" y="172" width="165" height="300" fill="#e7f1eb"/>
+<line x1="45" y1="136" x2="860" y2="136" stroke="#c1cccc" stroke-width="1"/>
+<line x1="45" y1="172" x2="860" y2="172" stroke="#c1cccc" stroke-width="1"/>
+<line x1="45" y1="272" x2="860" y2="272" stroke="#c1cccc" stroke-width="1"/>
+<line x1="45" y1="372" x2="860" y2="372" stroke="#c1cccc" stroke-width="1"/>
+<line x1="45" y1="472" x2="860" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="45" y1="136" x2="45" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="145" y1="136" x2="145" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="275" y1="136" x2="275" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="415" y1="136" x2="415" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="695" y1="136" x2="695" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<line x1="860" y1="136" x2="860" y2="472" stroke="#c1cccc" stroke-width="1"/>
+<text x="95" y="162" font-size="22" fill="#894833" font-weight="700" text-anchor="middle">영양소</text>
+<text x="210" y="162" font-size="22" fill="#894833" font-weight="700" text-anchor="middle">입</text>
+<text x="345" y="162" font-size="22" fill="#894833" font-weight="700" text-anchor="middle">위</text>
+<text x="555" y="162" font-size="22" fill="#894833" font-weight="700" text-anchor="middle">작은창자</text>
+<text x="777.5" y="162" font-size="22" fill="#894833" font-weight="700" text-anchor="middle">최종 산물</text>
+<path d="M271 148L280 154L271 160Z" fill="#894833"/>
+<path d="M411 148L420 154L411 160Z" fill="#894833"/>
+<path d="M691 148L700 154L691 160Z" fill="#894833"/>
+<path d="M67.5 202L63.8 208.5L56.2 208.5L52.5 202L56.2 195.5L63.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M81.5 202L77.8 208.5L70.2 208.5L66.5 202L70.2 195.5L77.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M95.5 202L91.8 208.5L84.2 208.5L80.5 202L84.2 195.5L91.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M109.5 202L105.8 208.5L98.2 208.5L94.5 202L98.2 195.5L105.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M123.5 202L119.8 208.5L112.2 208.5L108.5 202L112.2 195.5L119.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M137.5 202L133.8 208.5L126.2 208.5L122.5 202L126.2 195.5L133.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="95" y="248" font-size="24" fill="#28695f" font-weight="700" text-anchor="middle">녹말</text>
+<path d="M169.5 202L165.8 208.5L158.2 208.5L154.5 202L158.2 195.5L165.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M183.5 202L179.8 208.5L172.2 208.5L168.5 202L172.2 195.5L179.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M210.5 202L206.8 208.5L199.2 208.5L195.5 202L199.2 195.5L206.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M224.5 202L220.8 208.5L213.2 208.5L209.5 202L213.2 195.5L220.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M251.5 202L247.8 208.5L240.2 208.5L236.5 202L240.2 195.5L247.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M265.5 202L261.8 208.5L254.2 208.5L250.5 202L254.2 195.5L261.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="210" y="238" font-size="20" fill="#203b39" text-anchor="middle">침 속 아밀레이스</text>
+<text x="210" y="262" font-size="20" fill="#203b39" text-anchor="middle">→ 엿당</text>
+<line x1="329" y1="224" x2="361" y2="224" stroke="#9aa8aa" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M507.5 202L503.8 208.5L496.2 208.5L492.5 202L496.2 195.5L503.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M529.5 202L525.8 208.5L518.2 208.5L514.5 202L518.2 195.5L525.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M551.5 202L547.8 208.5L540.2 208.5L536.5 202L540.2 195.5L547.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M573.5 202L569.8 208.5L562.2 208.5L558.5 202L562.2 195.5L569.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M595.5 202L591.8 208.5L584.2 208.5L580.5 202L584.2 195.5L591.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M617.5 202L613.8 208.5L606.2 208.5L602.5 202L606.2 195.5L613.8 195.5Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="429" y="238" font-size="20" fill="#203b39">이자액 아밀레이스 → 엿당</text>
+<text x="429" y="262" font-size="20" fill="#203b39">작은창자의 소화효소 → 포도당</text>
+<path d="M786.5 202L782 209.8L773 209.8L768.5 202L773 194.2L782 194.2Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="777.5" y="244" font-size="23" fill="#28695f" font-weight="700" text-anchor="middle">포도당</text>
+<line x1="56.5" y1="302" x2="133.5" y2="302" stroke="#886496" stroke-width="1.6"/>
+<circle cx="56.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="67.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<circle cx="78.5" cy="302" r="5.5" fill="#b9d6be" stroke="#886496" stroke-width="1.4"/>
+<circle cx="89.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<circle cx="100.5" cy="302" r="5.5" fill="#c4dce7" stroke="#886496" stroke-width="1.4"/>
+<circle cx="111.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<circle cx="122.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="133.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<text x="95" y="348" font-size="24" fill="#886496" font-weight="700" text-anchor="middle">단백질</text>
+<line x1="194" y1="324" x2="226" y2="324" stroke="#9aa8aa" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="296.5" y1="302" x2="318.5" y2="302" stroke="#886496" stroke-width="1.6"/>
+<circle cx="296.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="307.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<circle cx="318.5" cy="302" r="5.5" fill="#b9d6be" stroke="#886496" stroke-width="1.4"/>
+<line x1="339.5" y1="302" x2="361.5" y2="302" stroke="#886496" stroke-width="1.6"/>
+<circle cx="339.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<circle cx="350.5" cy="302" r="5.5" fill="#c4dce7" stroke="#886496" stroke-width="1.4"/>
+<circle cx="361.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<line x1="382.5" y1="302" x2="393.5" y2="302" stroke="#886496" stroke-width="1.6"/>
+<circle cx="382.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="393.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<text x="345" y="338" font-size="20" fill="#203b39" text-anchor="middle">펩신 → 작게 분해</text>
+<text x="345" y="362" font-size="20" fill="#65777a" text-anchor="middle">(염산이 도움)</text>
+<circle cx="495.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="512.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<circle cx="529.5" cy="302" r="5.5" fill="#b9d6be" stroke="#886496" stroke-width="1.4"/>
+<circle cx="546.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<circle cx="563.5" cy="302" r="5.5" fill="#c4dce7" stroke="#886496" stroke-width="1.4"/>
+<circle cx="580.5" cy="302" r="5.5" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<circle cx="597.5" cy="302" r="5.5" fill="#dccbe3" stroke="#886496" stroke-width="1.4"/>
+<circle cx="614.5" cy="302" r="5.5" fill="#e8c47b" stroke="#886496" stroke-width="1.4"/>
+<text x="429" y="338" font-size="20" fill="#203b39">트립신 → 더 작게</text>
+<text x="429" y="362" font-size="20" fill="#203b39">작은창자의 소화효소 → 아미노산</text>
+<circle cx="777.5" cy="302" r="7" fill="#e9a091" stroke="#886496" stroke-width="1.4"/>
+<text x="777.5" y="344" font-size="23" fill="#886496" font-weight="700" text-anchor="middle">아미노산</text>
+<path d="M58 402C58 389 76 385 95 387C116 388 133 392 132 403C131 414 112 418 92 417C72 416 58 413 58 402Z" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.8"/>
+<text x="95" y="448" font-size="24" fill="#b66b31" font-weight="700" text-anchor="middle">지방</text>
+<line x1="194" y1="424" x2="226" y2="424" stroke="#9aa8aa" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="329" y1="424" x2="361" y2="424" stroke="#9aa8aa" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="505" cy="399" r="7" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<circle cx="527" cy="406" r="5.5" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<circle cx="548" cy="398" r="6.5" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<circle cx="570" cy="405" r="5" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<circle cx="591" cy="400" r="6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<circle cx="611" cy="406" r="4.8" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.5"/>
+<text x="429" y="438" font-size="20" fill="#203b39">쓸개즙이 작은 방울로 만들고</text>
+<text x="429" y="462" font-size="20" fill="#203b39">라이페이스가 분해</text>
+<path d="M721.5 390L726.7 394L731.9 390L737.1 394L742.3 390L747.5 394" fill="none" stroke="#b66b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M721.5 406L726.7 410L731.9 406L737.1 410L742.3 406L747.5 410" fill="none" stroke="#b66b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="785.5" y="390" width="8" height="24" rx="3" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.6"/>
+<path d="M793.5 400L798.7 404L803.9 400L809.1 404L814.3 400L819.5 404" fill="none" stroke="#b66b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="777.5" y="438" font-size="20" fill="#b66b31" font-weight="700" text-anchor="middle">지방산 +</text>
+<text x="777.5" y="462" font-size="20" fill="#b66b31" font-weight="700" text-anchor="middle">모노글리세라이드</text>
+<text x="48" y="512" font-size="21" fill="#894833" font-weight="700">위액의 염산</text>
+<text x="152" y="512" font-size="21" fill="#344a48">강한 산성 · 펩신의 작용을 돕고, 음식물 속 세균을 없앤다.</text>
+<text x="48" y="548" font-size="21" fill="#894833" font-weight="700">정리</text>
+<text x="100" y="548" font-size="21" fill="#344a48">녹말은 입, 단백질은 위, 지방은 작은창자에서 소화가 시작되고(색칠한 칸), 모두 작은창자에서 끝난다.</text>
+</svg>

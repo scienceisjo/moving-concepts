@@ -1,18 +1,15 @@
-/* 동물과 에너지 5쪽 · 소화효소의 작용
-   아밀레이스가 녹말 사슬의 이음매에 꼭 맞게 들어가 엿당 단위로 끊고,
-   같은 아밀레이스가 단백질 사슬에 닿으면 맞물리지 않아 그대로 둔다(특정 영양소에만 작용). */
+/* 동물과 에너지 5쪽 · 소화효소의 특징
+   ① 아밀레이스가 녹말 사슬의 이음매(넷째·다섯째 단위 사이, 이어서 둘째·셋째 사이)에 꼭 맞물려 끊으면
+      두 단위씩 엿당이 되어 화살표를 따라 오른쪽 자리로 간다. 그다음 「녹말」 그림이 다시 나타나고 효소가 처음 자리에 붙는다.
+   ② 같은 아밀레이스가 단백질 사슬에는 맞물리지 못해 두 번 튕겨 나간다(×). 좌표는 카드 pt. */
 (function () {
-  const T = { pan0: 3.15, pan1: 4.05, out0: 6.9, out1: 7.7, swap: 7.95 };
-  const SHIFT = [32.65, 0, -32.6];          // 처음에 녹말 사슬로 붙어 있을 때 세 묶음(엿당)의 x 이동
-  const J1 = 164.4, J2 = 192.72, JY = 151.4; // 녹말 사슬의 두 이음매(끊기는 곳)
-  const CUT = [1.12, 2.45];                  // 끊는 순간
-  // 아밀레이스(꼭짓점 = 아래 쐐기 끝) 이동: [시각, x, y]
-  const KEY = [[0, 66, 141], [0.85, J1, 141], [1.08, J1, JY], [1.38, J1, JY], [1.62, J1, 141], [2.12, J2, 141], [2.4, J2, JY],
-    [2.7, J2, JY], [2.95, J2, 141], [3.45, 292, 141], [4.1, 292, 276.0], [4.6, 198.8, 276.0], [5.3, 198.8, 276.0],
-    [5.75, 171.85, 276.0], [6.45, 171.85, 276.0], [7.0, 292, 276.0]];
-  const SHAKE = [[4.65, 5.25], [5.8, 6.4]];   // 단백질에 닿았지만 맞물리지 않아 흔들리는 때
-  // 아밀레이스 모양: 아래 쐐기(활성 부위)가 녹말 이음매의 홈에 꼭 맞는다
-  const ENZ = 'M0 0L-3.1 -5H-9C-13.5 -5 -14.5 -10.5 -12 -13.5C-9.5 -16.4 -4.5 -15.3 0 -16.1C4.5 -16.9 9.5 -16.5 12 -13.5C14.5 -10.5 13.5 -5 9 -5H3.1Z';
+  const C = [71.25, 86.625, 102, 117.375, 132.75, 148.125], Y = 196.5;      // 녹말 단위 가운데
+  const J1 = (C[1] + C[2]) / 2, J2 = (C[3] + C[4]) / 2;                      // 끊는 이음매
+  const SLOT = [226.5, 267, 307.5];                                          // 엿당 자리(두 단위 가운데)
+  const PAIR_DX = [0, 1, 2].map(p => SLOT[p] - 7.6875 - C[2 * p]);
+  const FLY = [[2.35, 0.75], [2.15, 0.75], [1.2, 0.7]];                      // 엿당이 옮겨 가는 때·걸리는 시간(앞쪽 쌍부터, 앞지르지 않게)
+  const TIPB = [405.5625, 187.5];                                            // 오른쪽 효소 끝(카드)
+  const T = { chainBack: 3.2, pan0: 3.95, pan1: 4.75, out0: 7.05, out1: 7.95, swap: 8.3 };
   let S = null;
 
   function cloneRegion(M, name) {
@@ -29,67 +26,92 @@
     probe.remove();
     return { g, inner };
   }
+  // 열쇠 시각들 [t, a, b, ...] 사이를 부드럽게 잇는다
+  function keyed(K, t, ease) {
+    if (t <= K[0][0]) return K[0].slice(1);
+    for (let i = 1; i < K.length; i++) if (t < K[i][0]) {
+      const a = K[i - 1], b = K[i], u = ease((t - a[0]) / (b[0] - a[0]));
+      return a.slice(1).map((v, j) => v + (b[j + 1] - v) * u);
+    }
+    return K[K.length - 1].slice(1);
+  }
 
   Motion.scene({
     id: 'a05', duration: 8.6, fps: 30,
 
     setup(M) {
       const R = M.region, isPath = o => o.tag === 'path';
-      R('mA', [101, 144, 134, 161], { hide: true, filter: isPath });
-      R('mB', [162, 144, 195, 161], { hide: true, filter: isPath });
-      R('mC', [223, 144, 256, 161], { hide: true, filter: isPath });
-      ['mA', 'mB', 'mC'].forEach(n => M.show(n, T.swap, 0.12, 'fade'));
+      const enz = o => isPath(o) && (o.fill === '#cfe6d8' || o.stroke === '#28695f');
+      const hexU = o => isPath(o) && (o.fill === '#e8c47b' || o.stroke === '#966e2f');
+      R('enzA', [70, 168, 118, 200], { hide: true, filter: enz });
+      C.forEach((c, k) => R('s' + k, [c - 7, 189, c + 7, 204], { hide: true, filter: hexU }));
+      SLOT.forEach((x, p) => R('m' + p, [x - 16, 189, x + 16, 204], { hide: true, filter: hexU }));
+      R('enzB', [380, 160, 432, 192], { hide: true, filter: enz });
+      R('crossB', [508, 189, 524, 204], { hide: true, filter: o => isPath(o) && o.stroke === '#c8323f' });
+      M.autoText({ badge: false });
+      C.forEach((c, k) => M.show('s' + k, T.chainBack, 0.45, 'fade'));     // 「녹말」 그림이 다시 나타남
+      ['enzA', 'm0', 'm1', 'm2', 'enzB', 'crossB'].forEach(n => M.show(n, T.swap, 0.12, 'fade'));
 
-      M.camera([{ t: 0, v: [178.5, 161.4, 188] }, { t: T.pan0, v: [178.5, 161.4, 188] }, { t: T.pan1, v: [178.6, 296, 190] },
-        { t: T.out0, v: [178.6, 296, 190] }, { t: T.out1, v: M.FULL }]);
+      const V1 = [184, 192, 300], V2 = [495, 192, 300];
+      M.camera([{ t: 0, v: V1 }, { t: T.pan0, v: V1 }, { t: T.pan1, v: V2 }, { t: T.out0, v: V2 }, { t: T.out1, v: M.FULL }]);
 
-      S = { pairs: ['mA', 'mB', 'mC'].map(n => cloneRegion(M, n)) };
-      S.spark = CUT.map(() => M.el('path', { fill: 'none', stroke: '#966e2f', 'stroke-width': 1.3, 'stroke-linecap': 'round' }));
-      S.enz = M.el('g', {});
-      M.el('path', { d: ENZ, fill: '#cfe6d8', stroke: '#28695f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, S.enz);
-      M.el('path', { d: 'M-6.5 -11.2Q0 -13.4 6.5 -11.2', fill: 'none', stroke: '#28695f', 'stroke-width': 0.8, 'stroke-linecap': 'round', opacity: 0.5 }, S.enz);
+      S = {};
+      S.units = C.map((c, k) => cloneRegion(M, 's' + k));
+      S.enzA = cloneRegion(M, 'enzA');
+      S.enzB = cloneRegion(M, 'enzB');
+      S.cross = cloneRegion(M, 'crossB');
+      S.spark = [J1, J2].map(() => M.el('path', { fill: 'none', stroke: '#966e2f', 'stroke-width': 1, 'stroke-linecap': 'round', opacity: 0 }));
+      S.bump = M.el('path', { d: `M${TIPB[0] - 6} ${TIPB[1] + 0.5} l-3 -2 M${TIPB[0] + 6} ${TIPB[1] + 0.5} l3 -2`, fill: 'none', stroke: '#c8323f', 'stroke-width': 1, 'stroke-linecap': 'round', opacity: 0 });
     },
 
     frame(M, t) {
       const { prog, clamp, lerp, ease } = M;
       const keep = t < T.swap + 0.12 ? 1 : 0;
 
-      // 녹말 사슬이 이음매에서 끊어져 엿당 묶음이 떨어져 나간다
-      const sep = [prog(t, CUT[0] + 0.12, 0.55, ease.back), 0, prog(t, CUT[1] + 0.12, 0.55, ease.back)];
-      S.pairs.forEach((p, i) => {
-        p.inner.setAttribute('transform', `translate(${(SHIFT[i] * (1 - sep[i])).toFixed(3)} 0)`);
-        p.g.style.opacity = keep;
-      });
-      // 끊어지는 순간 이음매에서 짧은 빛살
-      S.spark.forEach((sp, i) => {
-        const u = prog(t, CUT[i], 0.32), x = i ? J2 : J1, y = 152.4;
+      // ① 아밀레이스: 들어와 J2 에 맞물림 → 끊음 → J1 로 옮겨 맞물림 → 끊음 → 들려 있다가 다시 나타난 녹말의 J1 에 붙음(카드 자리)
+      const D = J2 - J1;
+      const KA = [[0, D - 34, -34], [0.55, D, -14], [0.8, D, 0], [1.15, D, 0], [1.35, D, -14], [1.65, 0, -14], [1.85, 0, 0], [2.1, 0, 0], [2.3, 0, -14],
+        [3.65, 0, -14], [3.85, 0, 0]];
+      const [ax, ay] = keyed(KA, t, ease.io);
+      const click = Math.sin(Math.PI * clamp((t - 0.8) / 0.2)) + Math.sin(Math.PI * clamp((t - 1.85) / 0.2));
+      const kk = 1 + 0.07 * click;
+      S.enzA.inner.setAttribute('transform', `translate(${ax.toFixed(2)} ${ay.toFixed(2)}) translate(${J1} 195.75) scale(${kk.toFixed(3)}) translate(${-J1} -195.75)`);
+      S.enzA.g.style.opacity = (prog(t, 0, 0.2) * keep).toFixed(3);
+
+      // 끊는 순간 이음매에서 짧은 빛살
+      [[J2, 1.0], [J1, 2.0]].forEach(([x, t0], i) => {
+        const u = prog(t, t0, 0.35), sp = S.spark[i];
         if (u <= 0 || u >= 1) { sp.style.opacity = 0; return; }
-        const r0 = 3 + 6 * u, r1 = r0 + 4;
-        sp.setAttribute('d', [-150, -110, -70, -30].map(a => {
+        const r0 = 3 + 5 * u, r1 = r0 + 3.5;
+        sp.setAttribute('d', [200, 240, 300, 340].map(a => {
           const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
-          return `M${(x + r0 * c).toFixed(2)} ${(y - 8 + r0 * s).toFixed(2)}L${(x + r1 * c).toFixed(2)} ${(y - 8 + r1 * s).toFixed(2)}`;
+          return `M${(x + r0 * c).toFixed(2)} ${(Y + r0 * s).toFixed(2)}L${(x + r1 * c).toFixed(2)} ${(Y + r1 * s).toFixed(2)}`;
         }).join(''));
         sp.style.opacity = (1 - u).toFixed(3);
       });
 
-      // 아밀레이스의 움직임
-      let x = KEY[0][1], y = KEY[0][2];
-      if (t >= KEY[KEY.length - 1][0]) { x = KEY[KEY.length - 1][1]; y = KEY[KEY.length - 1][2]; }
-      else for (let i = 1; i < KEY.length; i++) if (t < KEY[i][0]) {
-        const a = KEY[i - 1], b = KEY[i], u = ease.io((t - a[0]) / (b[0] - a[0]));
-        x = lerp(a[1], b[1], u); y = lerp(a[2], b[2], u); break;
-      }
-      let rot = 0;
-      SHAKE.forEach(([s0, s1]) => {
-        if (t > s0 && t < s1) {
-          const u = (t - s0) / (s1 - s0), e = Math.sin(Math.PI * u);
-          x += 2.6 * e * Math.sin(2 * Math.PI * 3 * u);
-          y -= 0.6 * e * Math.abs(Math.sin(2 * Math.PI * 3 * u));
-          rot = 6 * e * Math.sin(2 * Math.PI * 3 * u);
-        }
+      // 엿당(두 단위씩): 끊기면 살짝 벌어졌다가 화살표를 따라 미끄러져 엿당 자리에 앉음
+      C.forEach((c, k) => {
+        const p = k >> 1;
+        const cut = p === 2 ? prog(t, 1.0, 0.15, ease.out) : prog(t, 2.0, 0.15, ease.out);
+        const nudge = (p === 0 ? -2.5 : 2.5) * cut;
+        const [f0, fd] = FLY[p], u = prog(t, f0, fd, ease.io);
+        const dx = lerp(nudge, PAIR_DX[p], u), dy = -4 * Math.sin(Math.PI * u);
+        S.units[k].inner.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+        S.units[k].g.style.opacity = keep;
       });
-      S.enz.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(0.93)`);
-      S.enz.style.opacity = (prog(t, 0, 0.2) * (1 - prog(t, 6.75, 0.25))).toFixed(3);
+
+      // ② 같은 아밀레이스가 단백질 사슬에 다가가지만 맞물리지 못하고 두 번 튕겨 남
+      const KB = [[4.55, -42, -36, 8], [5.15, 0, -12, 8], [5.35, 0, 1.2, 8], [5.65, 7, -15, -6], [5.85, 2, -12, 10], [6.02, 0, 1.2, 8],
+        [6.3, -6, -13, 16], [6.8, 0, 0, 0]];
+      const [bx, by, br] = keyed(KB, t, ease.io);
+      S.enzB.inner.setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${br.toFixed(2)} ${TIPB[0]} ${TIPB[1]})`);
+      S.enzB.g.style.opacity = (prog(t, 4.55, 0.25) * keep).toFixed(3);
+      const hit = Math.max(1 - clamp(Math.abs(t - 5.37) / 0.16), 1 - clamp(Math.abs(t - 6.04) / 0.16));
+      S.bump.style.opacity = (hit * keep).toFixed(3);
+      const cp = prog(t, 5.4, 0.35, ease.back);
+      S.cross.inner.setAttribute('transform', `translate(516 196.5) scale(${Math.max(0.001, cp).toFixed(3)}) translate(-516 -196.5)`);
+      S.cross.g.style.opacity = keep;
     }
   });
 })();

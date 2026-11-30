@@ -317,7 +317,11 @@
       if (ox <= 0 || b <= Y0 || a >= Y1) continue;                      // 화면 밖
       const lw = L.x1 - L.x0;
       if (a < Y0 + PAD || b > Y1 - PAD) c += Math.min(1, ox / 60);      // 위아래로 잘리거나 가장자리에 딱 붙음
-      else if (ox < lw - 0.5) { const f = ox / lw; if (f < 0.12 || ox < 22 || f > 0.88) c += 0.5; }   // 옆으로 조금만 걸치거나 조금만 잘림
+      else if (ox < lw - 0.5) {
+        const f = ox / lw;
+        if (lw < 100) c += 1;                                           // 짧은 이름표(폐정맥·숨관가지)는 옆으로 잘려도 이름이 망가진다(2026-11-30)
+        else if (f < 0.12 || ox < 22 || f > 0.88) c += 0.5;             // 긴 글줄: 옆으로 조금만 걸치거나 조금만 잘림
+      }
     }
     return c;
   }
@@ -334,7 +338,7 @@
         if (o.x0 >= q0.x - 0.5 && o.x1 <= q0.x + q0.w + 0.5 && o.y0 >= q0.y - 0.5 && o.y1 <= q0.y + q0.h + 0.5)
           u = u ? [Math.min(u[0], o.x0), Math.min(u[1], o.y0), Math.max(u[2], o.x1), Math.max(u[3], o.y1)] : [o.x0, o.y0, o.x1, o.y1];
       }
-      for (const sc of [1, 1.03, 1.06, 0.97, 1.09, 1.12, 1.15]) for (let dy = -22; dy <= 22; dy += 2) for (let dx = -16; dx <= 16; dx += 4) {
+      for (const sc of [1, 1.03, 1.06, 0.97, 0.94, 1.09, 1.12, 1.15, 0.91, 1.2, 1.25]) for (let dy = -30; dy <= 30; dy += 2) for (let dx = -24; dx <= 24; dx += 4) {   // 2026-11-30 넓힘(동물 새 판)
         const cand = [v[0] + dx, v[1] + dy, v[2] * sc], q = viewOf(cand);
         if (u && (u[0] < q.x - 0.6 || u[2] > q.x + q.w + 0.6 || u[1] < q.y - 0.6 || u[3] > q.y + q.h + 0.6)) continue;
         const c = cutCost(q) + 0.012 * (Math.abs(dx) + Math.abs(dy)) + 1.5 * Math.abs(sc - 1);

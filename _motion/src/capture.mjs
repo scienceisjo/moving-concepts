@@ -74,13 +74,23 @@ async function openPage(file, raw) {
     await sleep(300);
     try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* */ }
   };
-  return { evalJS, shot, close };
+  return { evalJS, shot, close, send };
 }
 
 const [mode, file, a3, a4, a5, a6] = process.argv.slice(2);
 const page = await openPage(file, mode === 'scan');
 let closed = false;
 try {
+  if (mode === 'pdf') {
+    // 카드 한 장(900×720 CSS px)을 PDF 한 쪽으로. 글자는 글자로 남는다(PyMuPDF 가 글줄을 읽는다).
+    const r = await page.send('Page.printToPDF', { paperWidth: 900 / 96, paperHeight: 720 / 96, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0,
+      printBackground: true, preferCSSPageSize: true, scale: 1 });
+    fs.writeFileSync(a3, Buffer.from(r.data, 'base64'));
+    if (a4) fs.writeFileSync(a4, await page.shot(1));
+    console.log('pdf ->', a3);
+    await page.close(); closed = true;
+    process.exit(0);
+  }
   const info = await page.evalJS('({duration: __motion.duration, fps: __motion.fps})');
   if (mode === 'eval') {
     console.log(JSON.stringify(await page.evalJS(a3), null, 1));

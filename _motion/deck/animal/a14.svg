@@ -1,0 +1,88 @@
+<svg data-title="호흡운동" data-conclusion="가로막과 갈비뼈가 흉강의 부피를 바꾸면 허파 안 압력이 바뀌어 공기가 드나든다.">
+<!-- 그림: 몸(들숨, 날숨)과 컵 모형(들숨, 날숨). 모양은 scenes/a14.js 와 같은 수로 그린다 -->
+<g id="a14-body-in"><g transform="translate(253 142)">
+  <path d="M-66 132C-70 80 -46 36 -12 26L12 26C46 36 70 80 66 132Q0 112 -66 132Z" fill="#f5f1e8"/>
+  <path d="M-7 40C-26 38 -50 54 -55 82C-59 104 -58 120 -56 128C-38 128 -18 124 -7 120Z" fill="#f8e6df" stroke="#c27a6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M7 40C26 38 50 54 55 82C59 104 58 120 56 128C38 128 18 124 7 120Z" fill="#f8e6df" stroke="#c27a6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 4V36M0 36L-10 46M0 36L10 46" fill="none" stroke="#4f8a8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-66 132C-70 80 -46 36 -12 26" fill="none" stroke="#bfae94" stroke-width="5" stroke-linecap="round"/>
+  <path d="M66 132C70 80 46 36 12 26" fill="none" stroke="#bfae94" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-66 132Q0 112 66 132" fill="none" stroke="#c0675a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M80 108V80m-6 8l6-8 6 8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 128V150m-6-8l6 8 6-8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 -6V20m-6-8l6 8 6-8" fill="none" stroke="#4f8a8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g id="a14-body-out"><g transform="translate(423 142)">
+  <path d="M-58 140C-60 90 -40 46 -12 34L12 34C40 46 60 90 58 140Q0 80 -58 140Z" fill="#f5f1e8"/>
+  <path d="M-7 46C-22 44 -42 58 -46 82C-49 100 -49 114 -48 122C-32 116 -16 110 -7 106Z" fill="#f8e6df" stroke="#c27a6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M7 46C22 44 42 58 46 82C49 100 49 114 48 122C32 116 16 110 7 106Z" fill="#f8e6df" stroke="#c27a6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 4V36M0 36L-10 46M0 36L10 46" fill="none" stroke="#4f8a8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-58 140C-60 90 -40 46 -12 34" fill="none" stroke="#bfae94" stroke-width="5" stroke-linecap="round"/>
+  <path d="M58 140C60 90 40 46 12 34" fill="none" stroke="#bfae94" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-58 140Q0 80 58 140" fill="none" stroke="#c0675a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M80 80V108m-6-8l6 8 6-8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 152V124m-6 8l6-8 6 8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 20V-6m-6 8l6-8 6 8" fill="none" stroke="#4f8a8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g id="a14-cup-in"><g transform="translate(610 142)">
+  <path d="M-30 28H30L44 118H-44Z" fill="#f3f8f9" stroke="#65777a" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="-19" cy="81" rx="13" ry="17" fill="#f8e6df" stroke="#c27a6b" stroke-width="1.8"/>
+  <ellipse cx="19" cy="81" rx="13" ry="17" fill="#f8e6df" stroke="#c27a6b" stroke-width="1.8"/>
+  <path d="M0 4V52M0 52L-15 64M0 52L15 64" fill="none" stroke="#7a6a58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-44 118Q0 150 44 118" fill="none" stroke="#c0675a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 134V146" fill="none" stroke="#c0675a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="0" cy="149" r="3.5" fill="#ffffff" stroke="#c0675a" stroke-width="2"/>
+  <path d="M30 128V150m-6-8l6 8 6-8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 -8V18m-6-8l6 8 6-8" fill="none" stroke="#4f8a8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g id="a14-cup-out"><g transform="translate(775 142)">
+  <path d="M-30 28H30L44 118H-44Z" fill="#f3f8f9" stroke="#65777a" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="-16" cy="72" rx="7" ry="9" fill="#f8e6df" stroke="#c27a6b" stroke-width="1.8"/>
+  <ellipse cx="16" cy="72" rx="7" ry="9" fill="#f8e6df" stroke="#c27a6b" stroke-width="1.8"/>
+  <path d="M0 4V52M0 52L-15 64M0 52L15 64" fill="none" stroke="#7a6a58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-44 118Q0 110 44 118" fill="none" stroke="#c0675a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 114V126" fill="none" stroke="#c0675a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="0" cy="129" r="3.5" fill="#ffffff" stroke="#c0675a" stroke-width="2"/>
+  <path d="M30 152V130m-6 8l6-8 6 8" fill="none" stroke="#894833" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 18V-8m-6 8l6-8 6 8" fill="none" stroke="#4f8a8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g fill="none" stroke="#8a9a9b" stroke-width="1.4" stroke-linecap="round"><path d="M146 196H199"/><path d="M146 240H196"/><path d="M146 278H190"/></g>
+<text x="140" y="203" font-size="21" fill="#203b39" text-anchor="end">갈비뼈</text>
+<text x="140" y="247" font-size="21" fill="#c27a6b" font-weight="700" text-anchor="end">허파</text>
+<text x="140" y="285" font-size="21" fill="#203b39" text-anchor="end">가로막</text>
+<text x="556" y="160" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">들숨</text>
+<text x="721" y="160" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">날숨</text>
+<path d="M58 302H498A10 10 0 0 1 508 312V336H48V312A10 10 0 0 1 58 302Z" fill="#f6dcd3"/>
+<rect x="48" y="302" width="460" height="250" rx="10" fill="none" stroke="#c1cccc" stroke-width="1.2"/>
+<path d="M48 336H508M48 372H508M48 408H508M48 444H508M48 480H508M48 516H508M168 302V552M338 302V552" stroke="#c1cccc" stroke-width="1"/>
+<text x="108.0" y="327" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">구분</text>
+<text x="253.0" y="327" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">들숨</text>
+<text x="423.0" y="327" font-size="23" fill="#203b39" font-weight="700" text-anchor="middle">날숨</text>
+<text x="108.0" y="361" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">가로막</text>
+<text x="253.0" y="361" font-size="22" fill="#203b39" text-anchor="middle">내려감</text>
+<text x="423.0" y="361" font-size="22" fill="#203b39" text-anchor="middle">올라감</text>
+<text x="108.0" y="397" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">갈비뼈</text>
+<text x="253.0" y="397" font-size="22" fill="#203b39" text-anchor="middle">올라감</text>
+<text x="423.0" y="397" font-size="22" fill="#203b39" text-anchor="middle">내려감</text>
+<text x="108.0" y="433" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">흉강 부피</text>
+<text x="253.0" y="433" font-size="22" fill="#203b39" text-anchor="middle">커짐</text>
+<text x="423.0" y="433" font-size="22" fill="#203b39" text-anchor="middle">작아짐</text>
+<text x="108.0" y="469" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">허파 부피</text>
+<text x="253.0" y="469" font-size="22" fill="#203b39" text-anchor="middle">커짐</text>
+<text x="423.0" y="469" font-size="22" fill="#203b39" text-anchor="middle">작아짐</text>
+<text x="108.0" y="505" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">허파 안 압력</text>
+<text x="253.0" y="505" font-size="22" fill="#203b39" text-anchor="middle">대기압보다 낮아짐</text>
+<text x="423.0" y="505" font-size="22" fill="#203b39" text-anchor="middle">대기압보다 높아짐</text>
+<text x="108.0" y="541" font-size="21" fill="#344a48" font-weight="700" text-anchor="middle">공기</text>
+<text x="253.0" y="541" font-size="22" fill="#203b39" text-anchor="middle">몸 밖 → 허파</text>
+<text x="423.0" y="541" font-size="22" fill="#203b39" text-anchor="middle">허파 → 몸 밖</text>
+<text x="528" y="330" font-size="24" fill="#203b39" font-weight="700">컵 모형</text>
+<text x="528" y="362" font-size="22" fill="#203b39">빨대 = 숨관,  풍선 = 허파</text>
+<text x="528" y="390" font-size="22" fill="#203b39">고무 막 = 가로막</text>
+<text x="528" y="418" font-size="22" fill="#203b39">컵 = 흉강을 둘러싼 갈비뼈</text>
+<text x="528" y="454" font-size="22" fill="#344a48">고무 막을 당기면 컵 안 부피가 커지고</text>
+<text x="528" y="482" font-size="22" fill="#344a48">압력이 낮아져 풍선이 부푼다.</text>
+<rect x="520" y="500" width="338" height="64" rx="10" fill="#f6eed8" stroke="#e8c47b" stroke-width="2"/>
+<text x="534" y="526" font-size="22" fill="#894833" font-weight="700">원리</text>
+<text x="534" y="554" font-size="21" fill="#203b39">공기는 압력이 높은 곳에서 낮은 곳으로 이동한다.</text>
+</svg>

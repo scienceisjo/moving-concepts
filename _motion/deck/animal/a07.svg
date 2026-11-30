@@ -1,0 +1,97 @@
+<svg data-title="침의 소화 작용" data-conclusion="침 속 아밀레이스가 녹말을 엿당으로 분해한다.">
+<text x="222" y="160" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">같은 양의 녹말 용액 두 개</text>
+<text x="150" y="195" font-size="20" fill="#386c88" font-weight="700" text-anchor="middle">(가) + 증류수</text>
+<text x="294" y="195" font-size="20" fill="#28695f" font-weight="700" text-anchor="middle">(나) + 침 용액</text>
+<path d="M80 270Q116 264 152 270T224 270T296 270T364 270V418Q364 430 352 430H92Q80 430 80 418Z" fill="#e2eff3"/>
+<path d="M127 208V371Q127 394 150 394Q173 394 173 371V208" fill="#fbfdfd" stroke="none"/>
+<path d="M128.6 292V371Q128.6 392.4 150 392.4Q171.4 392.4 171.4 371V292Z" fill="#f3f1e6"/>
+<path d="M127 208V371Q127 394 150 394Q173 394 173 371V208" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="150" cy="208" rx="23" ry="3.8" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<path d="M271 208V371Q271 394 294 394Q317 394 317 371V208" fill="#fbfdfd" stroke="none"/>
+<path d="M272.6 292V371Q272.6 392.4 294 392.4Q315.4 392.4 315.4 371V292Z" fill="#f3f1e6"/>
+<path d="M271 208V371Q271 394 294 394Q317 394 317 371V208" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="294" cy="208" rx="23" ry="3.8" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<path d="M141.6 312L139.3 316L134.7 316L132.4 312L134.7 308L139.3 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M149.8 312L147.5 316L142.9 316L140.6 312L142.9 308L147.5 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M158 312L155.7 316L151.1 316L148.8 312L151.1 308L155.7 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M166.2 312L163.9 316L159.3 316L157 312L159.3 308L163.9 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M144.6 336L142.3 340L137.7 340L135.4 336L137.7 332L142.3 332Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M152.8 336L150.5 340L145.9 340L143.6 336L145.9 332L150.5 332Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M161 336L158.7 340L154.1 340L151.8 336L154.1 332L158.7 332Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M169.2 336L166.9 340L162.3 340L160 336L162.3 332L166.9 332Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M139.6 360L137.3 364L132.7 364L130.4 360L132.7 356L137.3 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M147.8 360L145.5 364L140.9 364L138.6 360L140.9 356L145.5 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M156 360L153.7 364L149.1 364L146.8 360L149.1 356L153.7 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M164.2 360L161.9 364L157.3 364L155 360L157.3 356L161.9 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M150.6 381L148.3 385L143.7 385L141.4 381L143.7 377L148.3 377Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M158.8 381L156.5 385L151.9 385L149.6 381L151.9 377L156.5 377Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M280.6 312L278.3 316L273.7 316L271.4 312L273.7 308L278.3 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M288.8 312L286.5 316L281.9 316L279.6 312L281.9 308L286.5 308Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M303.6 314L301.3 318L296.7 318L294.4 314L296.7 310L301.3 310Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M311.8 314L309.5 318L304.9 318L302.6 314L304.9 310L309.5 310Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M283.6 337L281.3 341L276.7 341L274.4 337L276.7 333L281.3 333Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M291.8 337L289.5 341L284.9 341L282.6 337L284.9 333L289.5 333Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M305.6 335L303.3 339L298.7 339L296.4 335L298.7 331L303.3 331Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M313.8 335L311.5 339L306.9 339L304.6 335L306.9 331L311.5 331Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M279.6 360L277.3 364L272.7 364L270.4 360L272.7 356L277.3 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M287.8 360L285.5 364L280.9 364L278.6 360L280.9 356L285.5 356Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M302.6 361L300.3 365L295.7 365L293.4 361L295.7 357L300.3 357Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M310.8 361L308.5 365L303.9 365L301.6 361L303.9 357L308.5 357Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M290.6 381L288.3 385L283.7 385L281.4 381L283.7 377L288.3 377Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M298.8 381L296.5 385L291.9 385L289.6 381L291.9 377L296.5 377Z" fill="#d0e1c8" stroke="#28695f" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="216" y="216" width="12" height="190" rx="6" fill="#fffefa" stroke="#65777a" stroke-width="1.6"/>
+<line x1="222" y1="402" x2="222" y2="300" stroke="#bd4c53" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="222" cy="406" r="10" fill="#bd4c53" stroke="#65777a" stroke-width="1.6"/>
+<line x1="228" y1="240" x2="233" y2="240" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="260" x2="233" y2="260" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="280" x2="233" y2="280" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="300" x2="233" y2="300" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="320" x2="233" y2="320" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="340" x2="233" y2="340" stroke="#65777a" stroke-width="1.2"/>
+<line x1="228" y1="360" x2="233" y2="360" stroke="#65777a" stroke-width="1.2"/>
+<path d="M80 236V418Q80 432 94 432H350Q364 432 364 418V236" fill="none" stroke="#65777a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="455" r="15" fill="#fffefa" stroke="#344a48" stroke-width="2"/>
+<path d="M128 455V444" fill="none" stroke="#344a48" stroke-width="2" stroke-linecap="round"/>
+<path d="M128 455L136 459" fill="none" stroke="#344a48" stroke-width="2" stroke-linecap="round"/>
+<text x="152" y="463" font-size="22" fill="#203b39" font-weight="700">35~40 ℃ 물에 약 10분</text>
+<line x1="410" y1="142" x2="410" y2="470" stroke="#c1cccc" stroke-width="1"/>
+<path d="M384 300H428M419 292L428 300L419 308" fill="none" stroke="#894833" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="645" y="160" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">각 시험관의 용액을 나누어 검사</text>
+<text x="640" y="196" font-size="21" fill="#386c88" font-weight="700" text-anchor="middle">(가)</text>
+<text x="788" y="196" font-size="21" fill="#28695f" font-weight="700" text-anchor="middle">(나)</text>
+<line x1="436" y1="206" x2="856" y2="206" stroke="#c1cccc" stroke-width="1"/>
+<line x1="436" y1="334" x2="856" y2="334" stroke="#c1cccc" stroke-width="1"/>
+<line x1="575" y1="214" x2="575" y2="294" stroke="#c1cccc" stroke-width="1"/>
+<line x1="575" y1="342" x2="575" y2="422" stroke="#c1cccc" stroke-width="1"/>
+<text x="440" y="244" font-size="22" fill="#203b39" font-weight="700">아이오딘 반응</text>
+<text x="440" y="272" font-size="19" fill="#65777a">녹말 검출</text>
+<path d="M594 218V271Q594 284 607 284Q620 284 620 271V218" fill="#fbfdfd" stroke="none"/>
+<path d="M595.6 244V271Q595.6 282.4 607 282.4Q618.4 282.4 618.4 271V244Z" fill="#404a77"/>
+<path d="M594 218V271Q594 284 607 284Q620 284 620 271V218" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="607" cy="218" rx="13" ry="2.5" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<text x="630" y="258" font-size="21" fill="#404a77" font-weight="700">청람색</text>
+<path d="M732 218V271Q732 284 745 284Q758 284 758 271V218" fill="#fbfdfd" stroke="none"/>
+<path d="M733.6 244V271Q733.6 282.4 745 282.4Q756.4 282.4 756.4 271V244Z" fill="#d4b983"/>
+<path d="M732 218V271Q732 284 745 284Q758 284 758 271V218" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="745" cy="218" rx="13" ry="2.5" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<text x="768" y="258" font-size="21" fill="#65777a">색 변화 없음</text>
+<text x="593" y="318" font-size="22" fill="#28695f" font-weight="700">→ (나)에는 녹말이 없다</text>
+<text x="440" y="372" font-size="22" fill="#203b39" font-weight="700">베네딕트 반응</text>
+<text x="440" y="400" font-size="19" fill="#65777a">당 검출 · 가열</text>
+<path d="M594 346V399Q594 412 607 412Q620 412 620 399V346" fill="#fbfdfd" stroke="none"/>
+<path d="M595.6 372V399Q595.6 410.4 607 410.4Q618.4 410.4 618.4 399V372Z" fill="#8db8d7"/>
+<path d="M594 346V399Q594 412 607 412Q620 412 620 399V346" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="607" cy="346" rx="13" ry="2.5" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<text x="630" y="386" font-size="21" fill="#65777a">색 변화 없음</text>
+<path d="M732 346V399Q732 412 745 412Q758 412 758 399V346" fill="#fbfdfd" stroke="none"/>
+<path d="M733.6 372V399Q733.6 410.4 745 410.4Q756.4 410.4 756.4 399V372Z" fill="#cb6e3a"/>
+<path d="M732 346V399Q732 412 745 412Q758 412 758 399V346" fill="none" stroke="#386c88" stroke-width="2.0" stroke-linejoin="round"/>
+<ellipse cx="745" cy="346" rx="13" ry="2.5" fill="#fffefa" stroke="#386c88" stroke-width="1.5"/>
+<text x="768" y="386" font-size="21" fill="#a35746" font-weight="700">황적색</text>
+<text x="593" y="446" font-size="22" fill="#28695f" font-weight="700">→ (나)에 당이 생겼다</text>
+<line x1="48" y1="482" x2="852" y2="482" stroke="#c1cccc" stroke-width="1"/>
+<text x="48" y="515" font-size="21" fill="#894833" font-weight="700">대조</text>
+<text x="100" y="515" font-size="21" fill="#344a48">증류수를 넣은 (가)는 (나)와 비교하기 위한 것이다.</text>
+<text x="48" y="550" font-size="21" fill="#894833" font-weight="700">온도</text>
+<text x="100" y="550" font-size="21" fill="#344a48">35~40 ℃(체온 정도)로 맞추는 까닭: 침 속 소화효소가 잘 작용하는 온도이다.</text>
+</svg>

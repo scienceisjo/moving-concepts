@@ -1,141 +1,172 @@
-/* 동물과 에너지 9쪽 · 혈액의 성분과 기능
-   혈장이 흐르며 영양소와 적혈구를 실어 나르고(큰 적혈구는 산소를 붙인 채),
-   백혈구는 위족을 뻗어 세균을 끌어들여 없애고, 혈소판은 상처로 모여 엉긴다. */
+/* 동물과 에너지 9쪽 · 심장의 구조
+   두 번 뛴다. 한 번 뛸 때마다
+   ① 심방 수축: 심방이 오므라들고 심방·심실 사이 판막이 열린 채 혈액이 심실로 내려간다.
+   ② 심실 수축: 심실이 오므라들고 심방·심실 사이 판막은 닫히고 심실·동맥 사이 판막이 열려 혈액이 동맥으로 나간다.
+      (그동안 정맥에서 심방으로 다음 혈액이 들어온다)
+   ③ 이완: 동맥 쪽 판막이 닫히고 심방·심실 사이 판막이 다시 열린다.
+   오른쪽 심장(그림 왼쪽): 대정맥 → 우심방 → 우심실 → 폐동맥, 왼쪽 심장(그림 오른쪽): 폐정맥 → 좌심방 → 좌심실 → 대동맥. 좌우가 함께 뛴다.
+   덧그리는 그림은 카드 px(900×720) 좌표로 그리고 묶음에 0.75 를 곱해 pt 로 바꾼다. 끝 장면은 카드와 같다. */
 (function () {
-  const T = { pan0: 3.6, pan1: 4.5, out0: 7.5, out1: 8.4, settle: 8.4, fade: 8.1, swap: 9.0, fib: 7.0 };
-  const V = 26, VBIG = 14, TAU0 = 1.6;             // 혈장 흐름 빠르기(pt/s), 멈출 때 느려지는 시간
-  const X0 = 57, X1 = 569;                         // 혈관 안쪽 왼쪽·오른쪽 끝
-  const WC = [305, 213.5], WR = 23;                // 백혈구 가운데, 반지름
-  const BAC = [349, 205];                          // 세균 처음 자리
-  const PLT_T = [5.2, 5.75, 6.3, 6.85], VP = 28;   // 혈소판이 상처에 닿는 때
+  const K = 0.75;
+  const POOR = '#404a77', RICH = '#bd4c53', VAL = '#b8862b';
+  const C = [0.7, 3.3], AS = 0.8, VS = 1.9, P = 2.6;       // 박동 시작, 한 박동 안에서 심실 수축 시작·끝, 한 박동 길이
+  const T = { fill0: [0.0, 0.62], out: [6.05, 6.85], swap: 6.95 };
+  // 판막 잎(카드 px): 열림 = 카드 그림, 닫힘 = 가운데에서 맞닿음
+  const AV = [[138, 182, 344], [324, 368, 348]];
+  const SL = [[223, 324], [278, 324]];
+  // 혈액 알갱이의 길(카드 px)
+  const SIDES = [
+    { col: POOR, fill: '#b9bfdf',
+      vein: [[40, 300], [104, 300]], atr: [[130, 318], [150, 309], [172, 318], [158, 327]],
+      av: [[160, 338], [160, 356]], ven: [[140, 382], [172, 372], [204, 386], [150, 402]],
+      art: [[214, 372], [223, 352], [223, 232], [217, 215], [203, 210], [66, 210]] },
+    { col: RICH, fill: '#efb3b6',
+      vein: [[462, 300], [394, 300]], atr: [[330, 318], [352, 310], [372, 319], [342, 327]],
+      av: [[346, 340], [346, 362]], ven: [[300, 382], [330, 374], [356, 392], [288, 404]],
+      art: [[284, 380], [278, 360], [278, 218], [285, 201], [300, 194], [408, 194], [423, 200], [430, 216], [430, 244]] }
+  ];
   let S = null;
 
-  // 남은 거리: 끝나기 TAU0 전부터 고르게 느려져 0 에서 멈춘다
-  const remain = (t, te, tau0) => { const u = te - t; return u <= 0 ? 0 : u >= tau0 ? u - tau0 / 2 : u * u / (2 * tau0); };
-  const wrap = x => X0 + ((((x - X0) % (X1 - X0)) + (X1 - X0)) % (X1 - X0));
-  const toCard = (M, node) => M.card.getScreenCTM().inverse().multiply(node.getScreenCTM());
-  function cloneTo(M, list, parent) {
-    const g = M.el('g', {}, parent);
-    list.slice().sort((a, b) => a.i - b.i).forEach(o => {
-      const m = toCard(M, o.el.parentNode);
-      const w = M.el('g', { transform: `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})` }, g);
-      const c = o.el.cloneNode(true); c.style.opacity = ''; c.removeAttribute('clip-path'); w.appendChild(c);
-    });
-    return g;
+  function poly(pts) {
+    const L = [0];
+    for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return {
+      len: L[L.length - 1],
+      at(s) {
+        s = Math.max(0, Math.min(L[L.length - 1], s));
+        let i = 1; while (i < L.length - 1 && s > L[i]) i++;
+        const u = (s - L[i - 1]) / ((L[i] - L[i - 1]) || 1);
+        return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u];
+      }
+    };
   }
-  const bboxOf = list => list.reduce((b, o) => [Math.min(b[0], o.x0), Math.min(b[1], o.y0), Math.max(b[2], o.x1), Math.max(b[3], o.y1)], [1e9, 1e9, -1e9, -1e9]);
+  // 원본 도형을 제자리에서 오므렸다 펴기: transform 만 바꾸고, 쉴 때는 원래 값으로 되돌린다
+  function inPlace(M, name) {
+    const probe = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    M.card.appendChild(probe);
+    const Pm = probe.getScreenCTM().inverse();
+    const out = M.R[name].list.map(o => {
+      const orig = o.el.getAttribute('transform');
+      const F = DOMMatrix.fromMatrix(Pm.multiply(o.el.getScreenCTM()));
+      const tb = o.el.transform.baseVal.consolidate();
+      const Tm = tb ? DOMMatrix.fromMatrix(tb.matrix) : new DOMMatrix();
+      return { el: o.el, orig, F, Finv: F.inverse(), Tm };
+    });
+    probe.remove();
+    return out;
+  }
+  function squeeze(list, cx, cy, sx, sy) {
+    list.forEach(q => {
+      if (Math.abs(sx - 1) < 1e-5 && Math.abs(sy - 1) < 1e-5) {
+        if (q.orig == null) q.el.removeAttribute('transform'); else q.el.setAttribute('transform', q.orig);
+        return;
+      }
+      const Sm = new DOMMatrix().translate(cx, cy).scale(sx, sy).translate(-cx, -cy);
+      const m = q.Tm.multiply(q.Finv).multiply(Sm).multiply(q.F);
+      q.el.setAttribute('transform', `matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`);
+    });
+  }
+  const sm = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 
   Motion.scene({
-    id: 'a09', duration: 10, fps: 30,
+    id: 'a09', duration: 8.0, fps: 30,
 
     setup(M) {
-      const R = M.region, isPath = o => o.tag === 'path';
-      // 적혈구(작은 것 다섯, 큰 것 하나 + 산소)
-      const small = [[92.2, 180], [173, 242.4], [211.9, 188.5], [385.5, 226.1], [523, 191.3]];
-      small.forEach((c, k) => R('rbc' + k, [c[0] - 9, c[1] - 6, c[0] + 9, c[1] + 6], { hide: true, filter: isPath }));
-      R('rbcBig', [175, 197, 204, 217], { hide: true, filter: isPath });
-      // 백혈구, 혈소판, 섬유(엉김)
-      R('wbc', [279, 189, 331, 238], { hide: true, filter: isPath });
-      R('fib', [478, 274, 506, 285], { hide: true, filter: o => isPath(o) && o.stroke === '#aa7758' });
-      R('plt', [478, 270, 507, 285], { hide: true, filter: isPath });
-      M.autoText();
-      ['rbc0', 'rbc1', 'rbc2', 'rbc3', 'rbc4', 'rbcBig', 'wbc', 'plt'].forEach(n => M.show(n, T.swap, 0.05, 'fade'));
-      M.show('fib', T.fib, 0.6, 'draw');
+      const R = M.region, isP = o => o.tag === 'path';
+      const muscle = o => o.fill === '#e9a091' || o.stroke === '#894833';
+      const cav = o => (o.fill === '#dde2f0' || o.fill === '#f8dcd8') && !o.hasStroke;
+      R('atrR', [75, 195, 152, 257], { filter: o => isP(o) && (muscle(o) || cav(o)) && o.w < 80 && o.h < 70 });
+      R('atrL', [222, 195, 300, 257], { filter: o => isP(o) && (muscle(o) || cav(o)) && o.w < 80 && o.h < 70 });
+      R('vent', [70, 258, 310, 390], { filter: o => isP(o) && (muscle(o) || cav(o)) && o.w > 60 });
+      R('valves', [95, 235, 285, 290], { hide: true, filter: o => isP(o) && o.stroke === VAL });
+      M.autoText({ badge: false });
+      M.show('valves', T.swap, 0.1, 'fade');
 
-      const VA_ = [190, 240, 360], VB_ = [426, 240, 360];
-      M.camera([{ t: 0, v: VA_ }, { t: T.pan0, v: VA_ }, { t: T.pan1, v: VB_ }, { t: T.out0, v: VB_ }, { t: T.out1, v: M.FULL }]);
+      const V1 = [190, 262, 336];
+      M.camera([{ t: 0, v: V1 }, { t: T.out[0], v: V1 }, { t: T.out[1], v: M.FULL }]);
 
-      S = { g: M.el('g', {}) };
-      // 혈장 속 영양소 알갱이
-      const rnd = M.rng(909);
-      S.nut = [];
-      for (let k = 0; k < 16; k++) {
-        const x = X0 + (k + rnd() * 0.7) * (X1 - X0) / 16, y = 170 + rnd() * 95;
-        S.nut.push({ x, y, ph: rnd() * 6.28, el: M.el('circle', { r: 1.7, fill: '#e3bd68', stroke: '#966e2f', 'stroke-width': 0.65 }, S.g) });
-      }
-      // 적혈구 복제
-      S.rbc = [];
-      small.concat([null]).forEach((c, k) => {
-        const reg = M.R[k < small.length ? 'rbc' + k : 'rbcBig'], bb = bboxOf(reg.list);
-        const cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
-        S.rbc.push({ cx, cy, big: k === small.length, ph: rnd() * 6.28, g: cloneTo(M, reg.list, S.g) });
+      S = { atr: [inPlace(M, 'atrR'), inPlace(M, 'atrL')], vent: inPlace(M, 'vent') };
+      S.g = M.el('g', { transform: `scale(${K})` });
+      const g = S.g, line = { fill: 'none', stroke: VAL, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      S.av = AV.map(() => [0, 1].map(() => M.el('path', Object.assign({ 'stroke-width': 3.2 }, line), g)));
+      S.sl = SL.map(() => [0, 1].map(() => M.el('path', Object.assign({ 'stroke-width': 2.8 }, line), g)));
+      // 혈액 알갱이: 박동마다 한 무리(네 알갱이)씩
+      S.parts = [];
+      SIDES.forEach((sd, k) => {
+        for (let b = 0; b < 2; b++) for (let j = 0; j < 4; j++) {
+          S.parts.push({
+            k, b, j,
+            p1: poly([...sd.vein, sd.atr[j]]), p2: poly([sd.atr[j], ...sd.av, sd.ven[j]]), p3: poly([sd.ven[j], ...sd.art]),
+            el: M.el('circle', { r: 4.2, fill: sd.fill, stroke: sd.col, 'stroke-width': 1.3 }, g)
+          });
+        }
       });
-      // 혈소판 복제(마름모 넷: 채움·선 짝)
-      const pl = M.R.plt.list, groups = {};
-      pl.forEach(o => { const key = Math.round(o.cx * 2) + ',' + Math.round(o.cy * 2); (groups[key] = groups[key] || []).push(o); });
-      S.plt = Object.values(groups).sort((a, b) => a[0].i - b[0].i).map((list, j) => {
-        const bb = bboxOf(list), fx = (bb[0] + bb[2]) / 2, fy = (bb[1] + bb[3]) / 2;
-        return { fx, fy, ta: PLT_T[j % PLT_T.length], g: cloneTo(M, list, S.g) };
-      });
-      // 백혈구: 위족(선은 몸 아래, 채움은 몸 위) + 세균 + 핵
-      const wl = M.R.wbc.list, nuc = wl.filter(o => o.w < 30), body = wl.filter(o => o.w >= 30);
-      S.w = M.el('g', {}, S.g);
-      S.lobeS = M.el('ellipse', { fill: '#886496', stroke: '#886496', 'stroke-width': 2.84 }, S.w);
-      S.wBody = cloneTo(M, body, S.w);
-      S.lobeF = M.el('ellipse', { fill: '#e6e0ef' }, S.w);
-      S.bac = M.el('g', {}, S.w);
-      M.el('rect', { x: -5.4, y: -2.6, width: 10.8, height: 5.2, rx: 2.6, fill: '#cfe3a6', stroke: '#5e7b4e', 'stroke-width': 0.9 }, S.bac);
-      M.el('path', { d: 'M-2.6 -0.6h1.4M1 0.8h1.4', stroke: '#5e7b4e', 'stroke-width': 0.7, 'stroke-linecap': 'round', fill: 'none' }, S.bac);
-      S.wNuc = cloneTo(M, nuc, S.w);
+      M.hud.innerHTML = '<div class="chip" id="a09c"><i id="a09d"></i><b id="a09t">이완</b></div>';
+      S.chip = document.getElementById('a09c'); S.txt = document.getElementById('a09t'); S.dot = document.getElementById('a09d');
     },
 
     frame(M, t) {
-      const { prog, clamp, lerp, ease } = M;
-      const fade = 1 - prog(t, T.fade, 0.5), clone = t < T.swap + 0.06 ? 1 : 0;
+      const { lerp, clamp, ease } = M;
+      const live = t < T.swap;
+      S.g.style.opacity = t < T.swap + 0.1 ? 1 : 0;
+      // 지금 몇 번째 박동의 어느 단계인가
+      let c = -1, ph = -1;
+      C.forEach((c0, i) => { if (t >= c0 && t < c0 + P) { c = i; ph = t - c0; } });
+      const inAS = ph >= 0 && ph < AS, inVS = ph >= AS && ph < VS;
+      const sqA = inAS ? Math.sin(Math.PI * ph / AS) : 0;
+      const sqV = inVS ? Math.sin(Math.PI * (ph - AS) / (VS - AS)) : 0;
+      // 판막: 심방·심실 사이는 심실 수축 때만 닫힘, 심실·동맥 사이는 심실 수축 때만 열림
+      let shut = 0, open = 0;
+      if (ph >= 0) {
+        shut = ph < AS ? 0 : (ph < VS ? sm((ph - AS) / 0.12) : 1 - sm((ph - VS) / 0.18));
+        open = ph < AS + 0.08 ? 0 : (ph < VS ? sm((ph - AS - 0.08) / 0.14) : 1 - sm((ph - VS) / 0.14));
+      }
+      if (!live) { shut = 0; open = 0; }
+      S.atr.forEach((list, i) => squeeze(list, i ? 261 : 114, 253.5, 1 - 0.035 * sqA, 1 - 0.09 * sqA));
+      squeeze(S.vent, 187.5, 256.5, 1 - 0.04 * sqV, 1 - 0.075 * sqV);
 
-      // 영양소: 혈장을 따라 흐른다
-      const rN = V * remain(t, T.settle, TAU0);
-      for (const n of S.nut) {
-        const x = wrap(n.x - rN), y = n.y + 1.6 * Math.sin(0.8 * t + n.ph);
-        n.el.setAttribute('cx', x.toFixed(2)); n.el.setAttribute('cy', y.toFixed(2));
-        n.el.style.opacity = (clamp((x - X0) / 8) * clamp((X1 - x) / 8) * fade).toFixed(3);
-      }
-      // 적혈구: 같은 흐름을 타고 오른쪽으로, 끝에서 제자리에 멈춘다
-      for (const r of S.rbc) {
-        const d = (r.big ? VBIG : V) * remain(t, T.settle, TAU0), calm = clamp(d / 30);
-        const x = r.big ? r.cx - d : wrap(r.cx - d), dx = x - r.cx;
-        const dy = 2.4 * Math.sin(0.9 * t + r.ph) * calm, rot = 14 * Math.sin(0.55 * t + r.ph) * calm;
-        r.g.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)}) rotate(${rot.toFixed(1)} ${r.cx.toFixed(2)} ${r.cy.toFixed(2)})`);
-        r.g.style.opacity = (r.big ? clamp((x - X0 - 6) / 10) : clamp((x - X0) / 9) * clamp((X1 - x) / 9)) * clone;
-      }
-      // 혈소판: 흐름을 타고 오다가 상처 자리로 내려앉는다
-      for (const p of S.plt) {
-        const left = VP * remain(t, p.ta, 0.8);          // 남은 거리
-        let x = p.fx, y = p.fy;
-        if (left > 0) {
-          const near = 34;                               // 마지막 34pt 는 상처 쪽으로 휘어 들어감
-          if (left > near) { x = p.fx - left; y = 262.5 + (p.fy - 278) * 0.2; }
-          else { const u = 1 - left / near, e = u * u * (3 - 2 * u); x = p.fx - left; y = lerp(262.5 + (p.fy - 278) * 0.2, p.fy, e); }
-        }
-        p.g.setAttribute('transform', `translate(${(x - p.fx).toFixed(2)} ${(y - p.fy).toFixed(2)})`);
-        p.g.style.opacity = clamp((x - X0) / 9) * clone;
-      }
-
-      // 백혈구: 세균 쪽으로 기어가며 위족을 뻗어 끌어들이고, 세균은 안에서 사라진다
-      const dxW = -14 * (1 - prog(t, 1.2, 3.4, ease.io));
-      const c = [WC[0] + dxW, WC[1]];
-      const reach = prog(t, 2.0, 1.3, ease.io);
-      const bwig = 9 * Math.sin(2.4 * t);
-      const pull = prog(t, 3.35, 1.4, ease.io);           // 0: 제자리, 1: 백혈구 안쪽
-      const inside = [c[0] + 4, c[1] - 1];
-      const bx = lerp(BAC[0], inside[0], pull), by = lerp(BAC[1], inside[1], pull);
-      const digest = prog(t, 4.4, 1.0);
-      S.bac.setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${(bwig * (1 - pull) + 35 * pull).toFixed(1)}) scale(${(1 - 0.45 * digest).toFixed(3)})`);
-      S.bac.style.opacity = (1 - digest).toFixed(3);
-      S.wBody.setAttribute('transform', `translate(${dxW.toFixed(2)} 0)`);
-      S.wNuc.setAttribute('transform', `translate(${dxW.toFixed(2)} 0)`);
-      // 위족 끝은 세균에 닿아 있다: 뻗을 때는 길이가 늘고, 끌어들일 때는 세균을 따라 줄어든다
-      const ang = Math.atan2(by - c[1], bx - c[0]);
-      const gap = Math.max(0, Math.hypot(bx - c[0], by - c[1]) - WR + 2);
-      const L = pull > 0 ? gap : reach * gap;
-      const lc = [c[0] + Math.cos(ang) * (WR - 5 + L / 2), c[1] + Math.sin(ang) * (WR - 5 + L / 2)];
-      const lop = clamp(L / 2.5);
-      [S.lobeS, S.lobeF].forEach(e => {
-        M.set(e, { cx: lc[0].toFixed(2), cy: lc[1].toFixed(2), rx: (L / 2 + 6.5).toFixed(2), ry: (6.8 + 1.2 * clamp(L / 10)).toFixed(2),
-          transform: `rotate(${(ang * 180 / Math.PI).toFixed(1)} ${lc[0].toFixed(2)} ${lc[1].toFixed(2)})` });
-        e.style.opacity = lop * clone;
+      const f2 = p => p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+      AV.forEach(([x0, x1, y], i) => {
+        const half = (x1 - x0) / 2;
+        [[x0, 1], [x1, -1]].forEach(([ax, sgn], j) => {
+          const P0 = [ax, y];
+          const op = [[2, 12], [6, 22], [11, 28]], cl = [[half * 0.35, 4], [half * 0.7, 5], [half, 3]];
+          const q = op.map((o, n) => [ax + sgn * lerp(o[0], cl[n][0], shut), y + lerp(o[1], cl[n][1], shut)]);
+          S.av[i][j].setAttribute('d', `M${f2(P0)}C${f2(q[0])} ${f2(q[1])} ${f2(q[2])}`);
+        });
       });
-      S.wBody.style.opacity = S.wNuc.style.opacity = clone;
+      SL.forEach(([cx, y], i) => {
+        [-1, 1].forEach((sgn, j) => {
+          const A = [cx + sgn * 10, y - 5];
+          const tip = [cx + sgn * lerp(0, 8.5, open), lerp(y + 1, y - 19, open)];
+          const ctl = [cx + sgn * lerp(6, 11, open), lerp(y + 6, y - 11, open)];
+          S.sl[i][j].setAttribute('d', `M${f2(A)}Q${f2(ctl)} ${f2(tip)}`);
+        });
+      });
+
+      // 혈액 알갱이
+      S.parts.forEach(q => {
+        const st = q.j * 0.07;
+        // 무리 b: 들어오는 때, 심방 → 심실, 심실 → 동맥
+        const inn = q.b === 0 ? [T.fill0[0] + st, T.fill0[1] + st] : [C[0] + AS + 0.15 + st, C[0] + VS + 0.2 + st];
+        const down = [C[q.b] + 0.1 + st, C[q.b] + AS - 0.05 + st];
+        const outw = [C[q.b] + AS + 0.12 + st, C[q.b] + VS + 0.05 + st];
+        let p, op = 1;
+        if (t < inn[0] || t > outw[1] || !live) { q.el.style.opacity = 0; return; }
+        if (t < inn[1]) { const s = ease.io((t - inn[0]) / (inn[1] - inn[0])) * q.p1.len; p = q.p1.at(s); op = clamp(s / 10); }
+        else if (t < down[0]) p = q.p1.at(q.p1.len);
+        else if (t < down[1]) p = q.p2.at(ease.io((t - down[0]) / (down[1] - down[0])) * q.p2.len);
+        else if (t < outw[0]) p = q.p2.at(q.p2.len);
+        else { const s = ease.in((t - outw[0]) / (outw[1] - outw[0])) * 0.25 * q.p3.len + ease.out(clamp((t - outw[0]) / (outw[1] - outw[0]))) * 0.75 * q.p3.len; p = q.p3.at(s); op = clamp((q.p3.len - s) / 14); }
+        const jig = 0.5 * Math.sin(6.1 * t + q.j * 1.7 + q.k);
+        q.el.setAttribute('cx', (p[0] + jig).toFixed(2)); q.el.setAttribute('cy', (p[1] + 0.7 * jig).toFixed(2));
+        q.el.style.opacity = op.toFixed(3);
+      });
+
+      // 표시 칸: 지금 단계
+      S.txt.textContent = inAS ? '심방 수축' : (inVS ? '심실 수축' : '이완');
+      S.dot.style.background = inAS ? '#894833' : (inVS ? RICH : '#9aa8aa');
+      S.chip.style.opacity = (M.prog(t, 0.05, 0.2) * (1 - M.prog(t, T.out[0] - 0.2, 0.3))).toFixed(3);
     }
   });
 })();

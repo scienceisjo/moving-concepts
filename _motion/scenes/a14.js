@@ -1,119 +1,139 @@
-/* 동물과 에너지 14쪽 · 콩팥단위와 오줌 생성
-   혈액(적혈구·큰 단백질·포도당·요소·물·노폐물)이 토리로 들어온다.
-   여과: 작은 물질(포도당·요소·물)만 초록 화살표를 따라 보먼주머니 → 세뇨관으로. 적혈구·큰 단백질은 혈관에 남는다.
-   재흡수: 포도당은 모두, 물은 대부분, 요소는 일부가 세뇨관에서 모세혈관으로 되돌아간다.
-   분비: 혈액에 남은 노폐물이 빨간 화살표를 따라 세뇨관으로. 남은 것이 오줌으로 나간다. */
+/* 동물과 에너지 14쪽 · 호흡운동 (2026-11-30 새 판)
+   들숨·날숨을 두 번. 들숨 칸(몸·컵 모형)이 움직일 때는 날숨 칸을 흐리게, 날숨 칸이 움직일 때는 들숨 칸을 흐리게 한다.
+   들숨: 갈비뼈(아치)가 올라가며 벌어지고 가로막이 내려가 흉강·허파가 커지고, 공기가 숨관으로 들어온다.
+         모형은 고무 막을 당기면 풍선이 부풀고 공기가 빨대로 들어온다.
+   날숨: 반대. 흐린 칸은 그동안 다음 차례의 처음 모양으로 돌아간다.
+   카메라: 몸(첫 번째 들숨·날숨) → 컵 모형(두 번째) → 전체. 끝에서 원본과 맞바꾼다.
+   모양 수는 카드를 만든 생성기(a14gen.py)와 같다. 좌표는 카드 px, 0.75 배로 pt. */
 (function () {
-  const T = { pan0: 3.6, pan1: 4.6, out0: 8.2, out1: 9.1, fade: 9.2 };
-  const VV = 64, VF = 26, VT = 50, VUP = 40;     // 혈관, 여과, 세뇨관, 재흡수·분비(pt/s)
-  const DT = 0.18, E0 = -14;
-  // 한 차례에 들어오는 순서: R 적혈구, P 큰 단백질, G 포도당, U 요소, W 물, X 노폐물
-  const PAT = ['R', 'G', 'W', 'R', 'U', 'W', 'P', 'R', 'G', 'X', 'W', 'U'];
-  const GLOM = [119.8, 191.3], REAB_X = 291.3, SECR_X = 443.6;
+  const K = 0.75;
+  const T = { i1: 0.2, e1: 2.3, i2: 4.9, e2: 7.0, D: 1.8, pan0: 4.15, pan1: 4.85, out0: 8.9, out1: 9.8, swap: 9.9 };
+  const BI = { lung: [-7, 40, -26, 38, -50, 54, -55, 82, -59, 104, -58, 120, -56, 128, -38, 128, -18, 124, -7, 120], arch: [-66, 132, -70, 80, -46, 36, -12, 26], dia: [-66, 132, 0, 112, 66, 132] };
+  const BE = { lung: [-7, 46, -22, 44, -42, 58, -46, 82, -49, 100, -49, 114, -48, 122, -32, 116, -16, 110, -7, 106], arch: [-58, 140, -60, 90, -40, 46, -12, 34], dia: [-58, 140, 0, 80, 58, 140] };
+  const MI = { bal: [-19, 81, 13, 17], mem: [-44, 118, 0, 150, 44, 118], hdl: 134 };
+  const ME = { bal: [-16, 72, 7, 9], mem: [-44, 118, 0, 110, 44, 118], hdl: 114 };
+  const ARROW = {
+    bodyIn: ['M80 108V80m-6 8l6-8 6 8', 'M0 128V150m-6-8l6 8 6-8', 'M16 -6V20m-6-8l6 8 6-8'],
+    bodyOut: ['M80 80V108m-6-8l6 8 6-8', 'M0 152V124m-6 8l6-8 6 8', 'M16 20V-6m-6 8l6-8 6 8'],
+    cupIn: ['M30 128V150m-6-8l6 8 6-8', 'M16 -8V18m-6-8l6 8 6-8'],
+    cupOut: ['M30 152V130m-6 8l6-8 6 8', 'M16 18V-8m-6 8l6-8 6 8']
+  };
+  const AIR = '#4f8a8b', MOVE = '#894833';
   let S = null;
 
-  const toCard = (M, node) => M.card.getScreenCTM().inverse().multiply(node.getScreenCTM());
-  function sampleEl(M, el, n) {
-    const m = toCard(M, el), L = el.getTotalLength(), pts = [];
-    for (let i = 0; i <= n; i++) { const p = el.getPointAtLength(L * i / n); pts.push([m.a * p.x + m.c * p.y + m.e, m.b * p.x + m.d * p.y + m.f]); }
-    return pts;
-  }
-  function track(pts) {
-    const L = [0];
-    for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    return { pts, L, len: L[L.length - 1] };
-  }
-  // 길의 일부(앞에서부터 s0~s1)를 점 목록으로
-  function slice(tr, s0, s1) {
-    const out = [];
-    const at = s => { let i = 1; while (i < tr.L.length - 1 && tr.L[i] < s) i++; const u = (s - tr.L[i - 1]) / ((tr.L[i] - tr.L[i - 1]) || 1); const a = tr.pts[i - 1], b = tr.pts[i]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
-    out.push(at(s0));
-    tr.L.forEach((l, i) => { if (l > s0 && l < s1) out.push(tr.pts[i]); });
-    out.push(at(s1));
-    return out;
-  }
-  const nearest = (tr, f) => { let best = 0, bd = 1e9; tr.pts.forEach((p, i) => { const d = f(p); if (d < bd) { bd = d; best = tr.L[i]; } }); return best; };
-  // 속도가 다른 구간을 이어 붙인 길: 나이(초) → [x, y, 방향]
-  function timed(segs) {
-    const pts = [], tt = [];
-    segs.forEach(([p, v]) => p.forEach(q => {
-      if (!pts.length) { pts.push(q); tt.push(0); return; }
-      const prev = pts[pts.length - 1], d = Math.hypot(q[0] - prev[0], q[1] - prev[1]);
-      if (d < 1e-6) return;
-      tt.push(tt[tt.length - 1] + d / v); pts.push(q);
-    }));
-    return { pts, tt, dur: tt[tt.length - 1] };
-  }
-  function atT(tp, a) {
-    const { pts, tt } = tp;
-    a = Math.max(0, Math.min(tp.dur, a));
-    let lo = 0, hi = tt.length - 1;
-    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tt[mid] <= a) lo = mid; else hi = mid; }
-    const p = pts[lo], q = pts[hi], u = (a - tt[lo]) / ((tt[hi] - tt[lo]) || 1);
-    return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, Math.atan2(q[1] - p[1], q[0] - p[0])];
-  }
-  const hexD = r => [...Array(6)].map((_, i) => (i ? 'L' : 'M') + (r * Math.cos(i * Math.PI / 3 + Math.PI / 6)).toFixed(2) + ' ' + (r * Math.sin(i * Math.PI / 3 + Math.PI / 6)).toFixed(2)).join('') + 'Z';
+  const f = v => (Math.round(v * 100) / 100).toString();
+  const lerpA = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u);
+  const P = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  const pt = (p, s = 1) => f(s * p[0]) + ' ' + f(p[1]);
 
   Motion.scene({
-    id: 'a14', duration: 11, fps: 30,
+    id: 'a14', duration: 10.4, fps: 30,
 
     setup(M) {
+      const R = M.region, isPath = o => o.tag === 'path';
+      const BODY = ['#f5f1e8', '#f8e6df', '#c27a6b', '#4f8a8b', '#bfae94', '#c0675a', '#894833'];
+      const CUP = ['#f3f8f9', '#65777a', '#f8e6df', '#c27a6b', '#7a6a58', '#c0675a', '#ffffff', '#894833', '#4f8a8b'];
+      const pick = list => o => isPath(o) && (list.includes(o.fill) || list.includes(o.stroke));
+      R('bodyIn', [134, 95, 262, 226], { hide: true, filter: pick(BODY) });
+      R('bodyOut', [263, 95, 392, 226], { hide: true, filter: pick(BODY) });
+      R('cupIn', [415, 95, 500, 226], { hide: true, filter: pick(CUP) });
+      R('cupOut', [538, 95, 625, 226], { hide: true, filter: pick(CUP) });
       M.autoText();
-      const V1 = [140, 214, 240], V2 = [432, 254, 340];
-      M.camera([{ t: 0, v: V1 }, { t: T.pan0, v: V1 }, { t: T.pan1, v: V2 }, { t: T.out0, v: V2 }, { t: T.out1, v: M.FULL }]);
+      ['bodyIn', 'bodyOut', 'cupIn', 'cupOut'].forEach(n => M.show(n, T.swap, 0.2, 'fade'));
 
-      const isP = o => o.tag === 'path';
-      const vesEl = M.els.find(o => isP(o) && o.stroke === '#f6dcd3' && o.w > 400);
-      const tubEl = M.els.find(o => isP(o) && o.stroke === '#faedc8' && o.w > 400);
-      const ves = track(sampleEl(M, vesEl.el, 700)), tub = track(sampleEl(M, tubEl.el, 600));
-      const sGlom = nearest(ves, p => Math.hypot(p[0] - GLOM[0], p[1] - GLOM[1]));
-      const sV291 = nearest(ves, p => Math.abs(p[0] - REAB_X) + (p[1] > 170 ? 99 : 0));
-      const sV443 = nearest(ves, p => Math.abs(p[0] - SECR_X) + (p[1] > 170 ? 99 : 0));
-      const sT291 = nearest(tub, p => Math.abs(p[0] - REAB_X) + (p[1] < 260 ? 99 : 0));
-      const sT443 = nearest(tub, p => Math.abs(p[0] - SECR_X) + (p[1] < 260 ? 99 : 0));
-      const tEnd = tub.pts[tub.pts.length - 1], exitT = [[tEnd[0] + 6, tEnd[1]]], vEnd = ves.pts[ves.pts.length - 1], exitV = [[vEnd[0] + 6, vEnd[1]]];
-      const filt = [GLOM, [126.1, 208.3], [126.1, 219.7], tub.pts[0]];
-      const R = {
-        blood: timed([[slice(ves, 0, ves.len).concat(exitV), VV]]),
-        reabs: timed([[slice(ves, 0, sGlom), VV], [filt, VF], [slice(tub, 0, sT291), VT],
-          [[[REAB_X, 262.2], [REAB_X, 167.2]], VUP], [slice(ves, sV291, ves.len).concat(exitV), VV]]),
-        urine: timed([[slice(ves, 0, sGlom), VV], [filt, VF], [slice(tub, 0, tub.len).concat(exitT), VT]]),
-        secr: timed([[slice(ves, 0, sV443), VV], [[[SECR_X, 167.2], [SECR_X, 262.2]], VUP], [slice(tub, sT443, tub.len).concat(exitT), VT]])
+      const VB = [230, 205, 322], VM = [522, 202, 252];
+      M.camera([{ t: 0, v: VB }, { t: T.pan0, v: VB }, { t: T.pan1, v: VM }, { t: T.out0, v: VM }, { t: T.out1, v: M.FULL }]);
+
+      S = { root: M.el('g', { transform: `scale(${K})` }) };
+      const line = (g, stroke, w, extra) => M.el('path', Object.assign({ fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, extra || {}), g);
+      const airDot = g => M.el('circle', { r: 3.2, fill: '#cfe6ee', stroke: '#2f6f73', 'stroke-width': 1.2 }, g);
+      const mkBody = (x, y, arrows) => {
+        const g = M.el('g', { transform: `translate(${x} ${y})` }, S.root), o = { g };
+        o.cav = M.el('path', { fill: '#f5f1e8' }, g);
+        o.lL = M.el('path', { fill: '#f8e6df', stroke: '#c27a6b', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+        o.lR = M.el('path', { fill: '#f8e6df', stroke: '#c27a6b', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+        line(g, AIR, 4, { d: 'M0 4V36M0 36L-10 46M0 36L10 46' });
+        o.aL = line(g, '#bfae94', 5); o.aR = line(g, '#bfae94', 5);
+        o.dia = line(g, '#c0675a', 4.5);
+        o.arr = arrows.map((d, i) => line(g, i === 2 ? AIR : MOVE, 2.6, { d }));
+        o.dots = [...Array(8)].map(() => airDot(g));
+        return o;
       };
-      S = { g: M.el('g', {}), p: [] };
-      const look = {
-        R: g => { M.el('ellipse', { rx: 3.0, ry: 2.0, fill: '#e9a091', stroke: '#a35746', 'stroke-width': 0.75 }, g); M.el('ellipse', { rx: 1.35, ry: 0.75, fill: '#f6c5b7' }, g); },
-        P: g => { M.el('circle', { r: 2.9, fill: '#f6dcd3', stroke: '#a35746', 'stroke-width': 0.9 }, g); M.el('path', { d: 'M-1.4 -0.6Q0 -1.8 1.4 -0.6M-1.2 0.9Q0 2 1.3 0.8', fill: 'none', stroke: '#a35746', 'stroke-width': 0.55, 'stroke-linecap': 'round' }, g); },
-        G: g => { M.el('path', { d: hexD(2.3), fill: '#d8ebe3', stroke: '#28695f', 'stroke-width': 0.9, 'stroke-linejoin': 'round' }, g); },
-        U: g => { M.el('circle', { r: 1.9, fill: '#f0d68a', stroke: '#966e2f', 'stroke-width': 0.8 }, g); },
-        W: g => { M.el('circle', { r: 1.35, fill: '#d4e8f2', stroke: '#5b8fb0', 'stroke-width': 0.55 }, g); },
-        X: g => { M.el('path', { d: 'M0 -2.2L2 0L0 2.2L-2 0Z', fill: '#d79a8c', stroke: '#a35746', 'stroke-width': 0.75, 'stroke-linejoin': 'round' }, g); }
+      const mkCup = (x, y, arrows) => {
+        const g = M.el('g', { transform: `translate(${x} ${y})` }, S.root), o = { g };
+        M.el('path', { d: 'M-30 28H30L44 118H-44Z', fill: '#f3f8f9', stroke: '#65777a', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+        o.bL = M.el('ellipse', { fill: '#f8e6df', stroke: '#c27a6b', 'stroke-width': 1.8 }, g);
+        o.bR = M.el('ellipse', { fill: '#f8e6df', stroke: '#c27a6b', 'stroke-width': 1.8 }, g);
+        line(g, '#7a6a58', 4, { d: 'M0 4V52M0 52L-15 64M0 52L15 64' });
+        o.mem = line(g, '#c0675a', 4);
+        o.hl = line(g, '#c0675a', 3);
+        o.hc = M.el('circle', { cx: 0, r: 3.5, fill: '#ffffff', stroke: '#c0675a', 'stroke-width': 2 }, g);
+        o.arr = arrows.map((d, i) => line(g, i === 1 ? AIR : MOVE, 2.6, { d }));
+        o.dots = [...Array(8)].map(() => airDot(g));
+        return o;
       };
-      let nW = 0, nU = 0;
-      for (let i = 0; E0 + i * DT < T.fade + 0.5; i++) {
-        const k = PAT[i % PAT.length];
-        let route;
-        if (k === 'R' || k === 'P') route = R.blood;
-        else if (k === 'X') route = R.secr;
-        else if (k === 'G') route = R.reabs;                                  // 포도당: 모두 재흡수
-        else if (k === 'W') route = (nW++ % 3 === 1) ? R.urine : R.reabs;      // 물: 대부분 재흡수
-        else route = (nU++ % 4 === 3) ? R.reabs : R.urine;                     // 요소: 일부만 재흡수
-        const g = M.el('g', {}, S.g); look[k](g);
-        S.p.push({ e: E0 + i * DT, route, g, rot: k === 'R' });
-      }
+      S.bIn = mkBody(253, 142, ARROW.bodyIn); S.bOut = mkBody(423, 142, ARROW.bodyOut);
+      S.cIn = mkCup(610, 142, ARROW.cupIn); S.cOut = mkCup(775, 142, ARROW.cupOut);
     },
 
     frame(M, t) {
-      const { prog, clamp } = M;
-      const fade = 1 - prog(t, T.fade, 0.5);
-      for (const q of S.p) {
-        const a = t - q.e;
-        if (a < 0 || a > q.route.dur || fade <= 0) { q.g.style.opacity = 0; continue; }
-        const p = atT(q.route, a);
-        const op = clamp(a / 0.25) * clamp((q.route.dur - a) / 0.25) * fade;
-        q.g.style.opacity = op.toFixed(3);
-        q.g.setAttribute('transform', `translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})` + (q.rot ? ` rotate(${(p[2] * 180 / Math.PI).toFixed(1)})` : ''));
-      }
+      const { prog, clamp, lerp, ease } = M;
+      const D = T.D, io = ease.io;
+      S.root.style.opacity = 1 - prog(t, T.swap, 0.2);
+
+      // 모양값 u(1 = 들숨 모양, 0 = 날숨 모양)와 움직이는 칸(act)
+      const uIn = prog(t, T.i1, D, io) - prog(t, T.e1, D, io) + prog(t, T.i2, D, io);
+      const uOut = 1 - prog(t, T.e1, D, io) + prog(t, T.i2, D, io) - prog(t, T.e2, D, io);
+      const win = (a, b) => prog(t, a - 0.25, 0.25) * (1 - prog(t, b, 0.25));
+      const actIn = Math.max(win(-1, T.i1 + D + 0.1), win(T.i2, T.i2 + D + 0.1), prog(t, T.e2 + D, 0.3));
+      const actOut = Math.max(win(T.e1, T.e1 + D + 0.1), prog(t, T.e2 - 0.25, 0.25));
+
+      const body = (o, u, act) => {
+        const L = P(lerpA(BE.lung, BI.lung, u)), A = P(lerpA(BE.arch, BI.arch, u)), Dd = P(lerpA(BE.dia, BI.dia, u));
+        const lung = s => `M${pt(L[0], s)}C${pt(L[1], s)} ${pt(L[2], s)} ${pt(L[3], s)}C${pt(L[4], s)} ${pt(L[5], s)} ${pt(L[6], s)}C${pt(L[7], s)} ${pt(L[8], s)} ${pt(L[9], s)}Z`;
+        const arch = s => `M${pt(A[0], s)}C${pt(A[1], s)} ${pt(A[2], s)} ${pt(A[3], s)}`;
+        o.cav.setAttribute('d', `M${pt(A[0])}C${pt(A[1])} ${pt(A[2])} ${pt(A[3])}L${pt(A[3], -1)}C${pt(A[2], -1)} ${pt(A[1], -1)} ${pt(A[0], -1)}Q${pt(Dd[1])} ${pt(Dd[0])}Z`);
+        o.lL.setAttribute('d', lung(1)); o.lR.setAttribute('d', lung(-1));
+        o.aL.setAttribute('d', arch(1)); o.aR.setAttribute('d', arch(-1));
+        o.dia.setAttribute('d', `M${pt(Dd[0])}Q${pt(Dd[1])} ${pt(Dd[2])}`);
+        o.g.style.opacity = (0.28 + 0.72 * act).toFixed(3);
+        o.arr.forEach(a => { a.style.opacity = act.toFixed(3); });
+      };
+      const cup = (o, u, act) => {
+        const b = lerpA(ME.bal, MI.bal, u), m = P(lerpA(ME.mem, MI.mem, u)), h = lerp(ME.hdl, MI.hdl, u);
+        M.set(o.bL, { cx: f(b[0]), cy: f(b[1]), rx: f(b[2]), ry: f(b[3]) });
+        M.set(o.bR, { cx: f(-b[0]), cy: f(b[1]), rx: f(b[2]), ry: f(b[3]) });
+        o.mem.setAttribute('d', `M${pt(m[0])}Q${pt(m[1])} ${pt(m[2])}`);
+        o.hl.setAttribute('d', `M0 ${f(h)}V${f(h + 12)}`); o.hc.setAttribute('cy', f(h + 15));
+        o.g.style.opacity = (0.28 + 0.72 * act).toFixed(3);
+        o.arr.forEach(a => { a.style.opacity = act.toFixed(3); });
+      };
+      body(S.bIn, uIn, actIn); body(S.bOut, uOut, actOut);
+      cup(S.cIn, uIn, actIn); cup(S.cOut, uOut, actOut);
+
+      // 공기 알갱이: 들숨은 들어오고(위 → 숨관 → 허파), 날숨은 나간다(허파 → 숨관 → 위)
+      const along = (pts, u) => {                       // 꺾인 선 위의 점
+        const seg = []; let tot = 0;
+        for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
+        let s = u * tot, i = 0;
+        while (i < seg.length - 1 && s > seg[i]) { s -= seg[i]; i++; }
+        const k = seg[i] ? s / seg[i] : 0;
+        return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)];
+      };
+      const flow = (o, starts, inward, cupKind) => {
+        o.dots.forEach((d, k) => {
+          let best = null;
+          for (const a of starts) { const u = (t - a - 0.17 * k) / 0.95; if (u > 0 && u < 1) best = u; }
+          if (best == null) { d.style.opacity = 0; return; }
+          const sx = k % 2 ? 1 : -1;
+          const path = cupKind ? [[0, -18], [0, 52], [15 * sx, 64], [19 * sx, 80]] : [[0, -18], [0, 36], [10 * sx, 46], [28 * sx, 82]];
+          const p = along(inward ? path : path.slice().reverse(), best);
+          d.setAttribute('cx', f(p[0])); d.setAttribute('cy', f(p[1]));
+          d.style.opacity = (clamp(best / 0.15) * clamp((1 - best) / 0.2)).toFixed(3);
+        });
+      };
+      flow(S.bIn, [T.i1, T.i2], true, false); flow(S.cIn, [T.i1, T.i2], true, true);
+      flow(S.bOut, [T.e1, T.e2], false, false); flow(S.cOut, [T.e1, T.e2], false, true);
     }
   });
 })();

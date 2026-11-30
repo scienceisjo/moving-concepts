@@ -1,0 +1,80 @@
+<svg data-title="영양소 검출 반응" data-conclusion="시약의 색이 변하면 그 영양소가 있다. 증류수와 비교해 판단한다.">
+  <!-- 표 바탕 -->
+  <path d="M45 168 V141 Q45 134 52 134 H853 Q860 134 860 141 V168Z" fill="#f6dcd3"/>
+  <rect x="45" y="134" width="815" height="350" rx="7" fill="none" stroke="#c1cccc" stroke-width="1.2"/>
+  <path d="M180 134 V484 M440 134 V484 M640 134 V484" fill="none" stroke="#c1cccc" stroke-width="1"/>
+  <path d="M45 168 H860 M45 246 H860 M45 324 H860 M45 410 H860" fill="none" stroke="#c1cccc" stroke-width="1"/>
+
+  <!-- 머리 칸 -->
+  <text x="112" y="159" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">영양소</text>
+  <text x="310" y="159" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">시약(조건)</text>
+  <text x="540" y="159" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">처음 색 → 변한 색</text>
+  <text x="712" y="159" font-size="21" fill="#203b39" font-weight="700" text-anchor="middle">음식물</text>
+  <text x="800" y="159" font-size="21" fill="#65777a" font-weight="700" text-anchor="middle">증류수</text>
+
+  <!-- 영양소 -->
+  <text x="60" y="215" font-size="24" fill="#28695f" font-weight="700">녹말</text>
+  <text x="60" y="280" font-size="22" fill="#28695f" font-weight="700">포도당·엿당</text>
+  <text x="60" y="306" font-size="20" fill="#344a48">같은 당</text>
+  <text x="60" y="375" font-size="24" fill="#28695f" font-weight="700">단백질</text>
+  <text x="60" y="455" font-size="24" fill="#28695f" font-weight="700">지방</text>
+
+  <!-- 시약(조건) -->
+  <text x="194" y="200" font-size="21" fill="#203b39">아이오딘-아이오딘화</text>
+  <text x="194" y="226" font-size="21" fill="#203b39">칼륨 용액</text>
+  <text x="194" y="280" font-size="21" fill="#203b39">베네딕트 용액</text>
+  <text x="194" y="306" font-size="21" fill="#c0632b" font-weight="700">+ 가열</text>
+  <text x="194" y="349" font-size="21" fill="#203b39">뷰렛 용액</text>
+  <text x="194" y="372" font-size="19" fill="#65777a">수산화 나트륨 수용액</text>
+  <text x="194" y="395" font-size="19" fill="#65777a">+ 황산 구리 수용액</text>
+  <text x="194" y="455" font-size="21" fill="#203b39">수단 Ⅲ 용액</text>
+
+  <!-- 색 변화 -->
+  <text x="455" y="215" font-size="22" font-weight="700"><tspan fill="#a3702e">황갈색</tspan><tspan fill="#65777a"> → </tspan><tspan fill="#3d4a86">청람색</tspan></text>
+  <text x="455" y="293" font-size="22" font-weight="700"><tspan fill="#3d72a8">청색</tspan><tspan fill="#65777a"> → </tspan><tspan fill="#c0632b">황적색</tspan></text>
+  <text x="455" y="375" font-size="22" font-weight="700"><tspan fill="#3d72a8">청색</tspan><tspan fill="#65777a"> → </tspan><tspan fill="#7d4f9a">보라색</tspan></text>
+  <text x="455" y="455" font-size="22" font-weight="700"><tspan fill="#344a48">기름층이 </tspan><tspan fill="#c8323f">선홍색</tspan></text>
+
+  <!-- 물중탕(가열) -->
+  <rect x="684" y="290" width="144" height="32" fill="#e5f1f5"/>
+  <path d="M684 280 V318 Q684 322 688 322 H824 Q828 322 828 318 V280" fill="none" stroke="#7f9fac" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 시험관: 녹말 -->
+  <path d="M701 176 V229 A11 11 0 0 0 723 229 V176Z" fill="#ffffff"/>
+  <path d="M703 204 V229 A9 9 0 0 0 721 229 V204Z" fill="#3d4a86"/>
+  <path d="M701 176 V229 A11 11 0 0 0 723 229 V176 M697 176 H727" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M789 176 V229 A11 11 0 0 0 811 229 V176Z" fill="#ffffff"/>
+  <path d="M791 204 V229 A9 9 0 0 0 809 229 V204Z" fill="#dca85a"/>
+  <path d="M789 176 V229 A11 11 0 0 0 811 229 V176 M785 176 H815" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 시험관: 당 -->
+  <path d="M701 254 V307 A11 11 0 0 0 723 307 V254Z" fill="#ffffff"/>
+  <path d="M703 282 V307 A9 9 0 0 0 721 307 V282Z" fill="#d9773a"/>
+  <path d="M701 254 V307 A11 11 0 0 0 723 307 V254 M697 254 H727" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M789 254 V307 A11 11 0 0 0 811 307 V254Z" fill="#ffffff"/>
+  <path d="M791 282 V307 A9 9 0 0 0 809 307 V282Z" fill="#6fa6d6"/>
+  <path d="M789 254 V307 A11 11 0 0 0 811 307 V254 M785 254 H815" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 시험관: 단백질 -->
+  <path d="M701 334 V391 A11 11 0 0 0 723 391 V334Z" fill="#ffffff"/>
+  <path d="M703 364 V391 A9 9 0 0 0 721 391 V364Z" fill="#8b5fa8"/>
+  <path d="M701 334 V391 A11 11 0 0 0 723 391 V334 M697 334 H727" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M789 334 V391 A11 11 0 0 0 811 391 V334Z" fill="#ffffff"/>
+  <path d="M791 364 V391 A9 9 0 0 0 809 391 V364Z" fill="#9cc4e4"/>
+  <path d="M789 334 V391 A11 11 0 0 0 811 391 V334 M785 334 H815" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 시험관: 지방 -->
+  <path d="M701 418 V467 A11 11 0 0 0 723 467 V418Z" fill="#ffffff"/>
+  <path d="M703 448 V467 A9 9 0 0 0 721 467 V448Z" fill="#f7d8cb"/>
+  <rect x="703" y="438" width="18" height="10" fill="#e0414f"/>
+  <path d="M701 418 V467 A11 11 0 0 0 723 467 V418 M697 418 H727" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M789 418 V467 A11 11 0 0 0 811 467 V418Z" fill="#ffffff"/>
+  <path d="M791 446 V467 A9 9 0 0 0 809 467 V446Z" fill="#f4cdbf"/>
+  <path d="M789 418 V467 A11 11 0 0 0 811 467 V418 M785 418 H815" fill="none" stroke="#65777a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 실험 요령 -->
+  <rect x="45" y="496" width="815" height="66" rx="10" fill="#f6eed8"/>
+  <text x="62" y="537" font-size="22" fill="#894833" font-weight="700">실험 요령</text>
+  <text x="178" y="522" font-size="22" fill="#203b39">음식물을 나누어 담고 시약을 따로 넣는다.</text>
+  <text x="178" y="550" font-size="22" fill="#203b39">같은 시약을 넣은 증류수(대조)와 색을 비교한다.</text>
+</svg>

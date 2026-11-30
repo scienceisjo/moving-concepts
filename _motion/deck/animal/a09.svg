@@ -1,0 +1,61 @@
+<svg data-title="심장의 구조" data-conclusion="심방은 받고 심실은 내보낸다. 판막이 거꾸로 흐르는 것을 막는다.">
+<path d="M48 300H124" fill="none" stroke="#404a77" stroke-width="26" stroke-linejoin="round"/>
+<path d="M452 300H376" fill="none" stroke="#bd4c53" stroke-width="26" stroke-linejoin="round"/>
+<path d="M223 372V230Q223 210 203 210H72" fill="none" stroke="#404a77" stroke-width="26" stroke-linejoin="round"/>
+<path d="M278 376V216Q278 194 300 194H408Q430 194 430 216V236" fill="none" stroke="#bd4c53" stroke-width="26" stroke-linejoin="round"/>
+<path d="M102 340H398Q404 340 404 348C404 410 380 458 326 498C312 508 296 512 282 504C200 466 104 424 100 360Q100 340 102 340Z" fill="#e9a091" stroke="#894833" stroke-width="2" stroke-linejoin="round"/>
+<path d="M104 341V290Q104 262 132 262H172Q200 262 200 290V341Z" fill="#e9a091" stroke="#894833" stroke-width="2" stroke-linejoin="round"/>
+<path d="M300 341V290Q300 262 328 262H368Q396 262 396 290V341Z" fill="#e9a091" stroke="#894833" stroke-width="2" stroke-linejoin="round"/>
+<path d="M110 336V292Q110 268 134 268H170Q194 268 194 292V336Z" fill="#dde2f0"/>
+<path d="M136 330H184V358H136Z" fill="#dde2f0"/>
+<path d="M112 350H240V424C240 442 228 452 212 448C172 438 132 412 120 388C113 374 112 362 112 350Z" fill="#dde2f0"/>
+<path d="M306 336V292Q306 268 330 268H366Q390 268 390 292V336Z" fill="#f8dcd8"/>
+<path d="M322 330H370V362H322Z" fill="#f8dcd8"/>
+<path d="M260 356H378C380 404 360 440 322 468C306 478 290 480 278 472C266 462 260 420 260 356Z" fill="#f8dcd8"/>
+<path d="M48 300H128" fill="none" stroke="#dde2f0" stroke-width="20" stroke-linejoin="round"/>
+<path d="M452 300H372" fill="none" stroke="#f8dcd8" stroke-width="20" stroke-linejoin="round"/>
+<path d="M223 380V230Q223 210 203 210H72" fill="none" stroke="#dde2f0" stroke-width="20" stroke-linejoin="round"/>
+<path d="M278 384V216Q278 194 300 194H408Q430 194 430 216V236" fill="none" stroke="#f8dcd8" stroke-width="20" stroke-linejoin="round"/>
+<path d="M138 344C140 356 144 366 149 372" fill="none" stroke="#b8862b" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M182 344C180 356 176 366 171 372" fill="none" stroke="#b8862b" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M324 348C326 360 330 370 335 376" fill="none" stroke="#b8862b" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M368 348C366 360 362 370 357 376" fill="none" stroke="#b8862b" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M213 319Q217 330 223 325Q229 330 233 319" fill="none" stroke="#b8862b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 319Q272 330 278 325Q284 330 288 319" fill="none" stroke="#b8862b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 300L92 300M85.7 303L92 300L85.7 297" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 306L160 392M156.5 384.8L160 392L163.5 384.8" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223 306L223 262M226 268.3L223 262L220 268.3" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.1 206.1L72 210L80.1 213.9" fill="none" stroke="#404a77" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 300L408 300M414.3 297L408 300L414.3 303" fill="none" stroke="#bd4c53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346 306L346 400M342.5 392.8L346 400L349.5 392.8" fill="none" stroke="#bd4c53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 306L278 258M281 264.3L278 258L275 264.3" fill="none" stroke="#bd4c53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426.1 235.9L430 244L433.9 235.9" fill="none" stroke="#bd4c53" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="294" font-size="20" fill="#404a77" font-weight="700" text-anchor="middle">우심방</text>
+<text x="348" y="294" font-size="20" fill="#bd4c53" font-weight="700" text-anchor="middle">좌심방</text>
+<text x="184" y="424" font-size="21" fill="#404a77" font-weight="700" text-anchor="middle">우심실</text>
+<text x="310" y="444" font-size="21" fill="#bd4c53" font-weight="700" text-anchor="middle">좌심실</text>
+<text x="48" y="279" font-size="21" fill="#404a77" font-weight="700">대정맥</text>
+<text x="410" y="279" font-size="21" fill="#bd4c53" font-weight="700">폐정맥</text>
+<text x="142" y="250" font-size="21" fill="#404a77" font-weight="700" text-anchor="middle">폐동맥</text>
+<text x="356" y="238" font-size="21" fill="#bd4c53" font-weight="700" text-anchor="middle">대동맥</text>
+<path d="M84 372L136 358" fill="none" stroke="#65777a" stroke-width="1.2"/>
+<text x="48" y="380" font-size="21" fill="#8a6420" font-weight="700">판막</text>
+<text x="48" y="160" font-size="22" fill="#894833" font-weight="700">순환계 = 심장 + 혈관 + 혈액</text>
+<text x="270" y="160" font-size="21" fill="#344a48">몸속에서 물질을 운반한다.</text>
+<text x="474" y="200" font-size="23" fill="#894833" font-weight="700">심방</text>
+<text x="526" y="200" font-size="20" fill="#65777a">우심방 · 좌심방</text>
+<text x="474" y="228" font-size="21" fill="#203b39">혈액을 받아들이는 곳 · 정맥과 연결</text>
+<text x="474" y="255" font-size="21" fill="#344a48">대정맥 → 우심방 · 폐정맥 → 좌심방</text>
+<text x="474" y="293" font-size="23" fill="#894833" font-weight="700">심실</text>
+<text x="526" y="293" font-size="20" fill="#65777a">우심실 · 좌심실</text>
+<text x="474" y="321" font-size="21" fill="#203b39">혈액을 내보내는 곳 · 동맥과 연결</text>
+<text x="474" y="348" font-size="21" fill="#344a48">우심실 → 폐동맥 · 좌심실 → 대동맥</text>
+<text x="474" y="375" font-size="21" fill="#203b39">심방보다 두껍고 탄력이 강한 근육</text>
+<text x="474" y="411" font-size="22" fill="#bd4c53" font-weight="700">좌심실 벽이 가장 두껍다</text>
+<text x="474" y="438" font-size="21" fill="#203b39">→ 온몸으로 혈액을 내보내기 때문</text>
+<text x="474" y="474" font-size="23" fill="#8a6420" font-weight="700">판막</text>
+<text x="526" y="474" font-size="21" fill="#203b39">심방과 심실 사이, 심실과 동맥 사이</text>
+<text x="474" y="501" font-size="21" fill="#203b39">→ 혈액이 심방 → 심실 → 동맥, 한 방향으로만</text>
+<text x="48" y="548" font-size="23" fill="#894833" font-weight="700">박동</text>
+<text x="100" y="548" font-size="21" fill="#203b39">심방 수축(심방 → 심실) → 심실 수축(심실 → 동맥) → 이완하며 다시 받아들임</text>
+</svg>

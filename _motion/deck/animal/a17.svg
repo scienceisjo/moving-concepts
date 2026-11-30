@@ -1,0 +1,59 @@
+<svg data-title="콩팥단위와 오줌 생성" data-conclusion="여과·재흡수·분비를 거쳐 세뇨관에 남은 액체가 오줌이 된다.">
+  <text x="50" y="164" font-size="25" fill="#203b39" font-weight="700">콩팥단위(네프론) = <tspan fill="#a35746">토리</tspan> + <tspan fill="#966e2f">보먼주머니</tspan> + <tspan fill="#966e2f">세뇨관</tspan></text>
+
+  <!-- ── 콩팥단위 그림 -->
+  <!-- 혈관: 콩팥동맥 쪽에서 들어와 토리를 지나 세뇨관 옆 모세혈관으로 -->
+  <path id="a17-vessel-out" d="M58 214 H178 Q200 214 204 236 M276 236 Q280 214 302 214 H838" fill="none" stroke="#a35746" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="a17-vessel-in" d="M58 214 H178 Q200 214 204 236 M276 236 Q280 214 302 214 H838" fill="none" stroke="#f6dcd3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M846 206 L856 214 L846 222" fill="none" stroke="#a35746" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 206 L106 214 L96 222" fill="none" stroke="#a35746" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 세뇨관 -->
+  <path id="a17-tub-out" d="M240 296 Q240 326 252 336 Q264 346 292 346 H838" fill="none" stroke="#966e2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="a17-tub-in" d="M240 296 Q240 326 252 336 Q264 346 292 346 H838" fill="none" stroke="#faedc8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M846 338 L856 346 L846 354" fill="none" stroke="#966e2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 보먼주머니 -->
+  <path id="a17-capsule" d="M200 236 Q196 302 240 306 Q284 302 280 236 L271 238 Q273 294 240 297 Q207 294 209 238 Z" fill="#f7ebc7" stroke="#966e2f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 토리: 모세혈관이 실뭉치처럼 -->
+  <path id="a17-glom-o" d="M205 238 C207 262 214 276 228 276 C242 276 240 256 228 256 C216 256 218 286 238 287 C258 288 262 262 250 254 C238 247 232 272 250 278 C266 283 276 262 275 238" fill="none" stroke="#a35746" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="a17-glom-i" d="M205 238 C207 262 214 276 228 276 C242 276 240 256 228 256 C216 256 218 286 238 287 C258 288 262 262 250 254 C238 247 232 272 250 278 C266 283 276 262 275 238" fill="none" stroke="#f6dcd3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 과정 화살표 -->
+  <path id="a17-filt" d="M240 270 L240 320 M234 312 L240 320 L246 312" fill="none" stroke="#28695f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="a17-reab" d="M440 334 L440 228 M433 237 L440 228 L447 237" fill="none" stroke="#28695f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="a17-secr" d="M660 228 L660 334 M653 325 L660 334 L667 325" fill="none" stroke="#a35746" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="294" y="282" font-size="23" fill="#28695f" font-weight="700">여과</text>
+  <text x="294" y="306" font-size="19" fill="#65777a">토리 → 보먼주머니</text>
+  <text x="456" y="282" font-size="23" fill="#28695f" font-weight="700">재흡수</text>
+  <text x="456" y="306" font-size="19" fill="#65777a">세뇨관 → 모세혈관</text>
+  <text x="676" y="282" font-size="23" fill="#a35746" font-weight="700">분비</text>
+  <text x="676" y="306" font-size="19" fill="#65777a">모세혈관 → 세뇨관</text>
+
+  <!-- 부분 이름 -->
+  <text x="50" y="198" font-size="19" fill="#65777a">콩팥동맥에서</text>
+  <text x="855" y="198" font-size="19" fill="#65777a" text-anchor="end">콩팥정맥으로</text>
+  <text x="520" y="198" font-size="19" fill="#a35746">모세혈관</text>
+  <path d="M136 252 L216 258" fill="none" stroke="#65777a" stroke-width="1"/>
+  <text x="50" y="256" font-size="21" fill="#a35746" font-weight="700">토리</text>
+  <text x="50" y="279" font-size="19" fill="#65777a">모세혈관이 실뭉치처럼</text>
+  <text x="50" y="300" font-size="19" fill="#65777a">뭉친 부분</text>
+  <path d="M162 328 L207 296" fill="none" stroke="#65777a" stroke-width="1"/>
+  <text x="50" y="334" font-size="21" fill="#966e2f" font-weight="700">보먼주머니</text>
+  <text x="50" y="357" font-size="19" fill="#65777a">토리를 둘러싼 주머니</text>
+  <text x="300" y="383" font-size="21" fill="#966e2f" font-weight="700">세뇨관<tspan font-size="19" font-weight="400" fill="#65777a">  보먼주머니와 이어진 가늘고 긴 관</tspan></text>
+  <text x="855" y="383" font-size="19" fill="#966e2f" text-anchor="end">남은 액체 = 오줌 → 콩팥깔때기로</text>
+
+  <!-- ── 과정 정리 표 -->
+  <line x1="50" y1="402" x2="855" y2="402" stroke="#c1cccc" stroke-width="1"/>
+  <text x="58" y="428" font-size="22" fill="#28695f" font-weight="700">여과</text>
+  <text x="150" y="428" font-size="21" fill="#203b39">물·포도당·아미노산·무기염류·요소 등 작은 물질</text>
+  <text x="452" y="428" font-size="21" fill="#a35746">(혈구·단백질처럼 큰 물질은 여과되지 않는다)</text>
+  <line x1="50" y1="440" x2="855" y2="440" stroke="#c1cccc" stroke-width="1"/>
+  <text x="58" y="466" font-size="22" fill="#28695f" font-weight="700">재흡수</text>
+  <text x="150" y="466" font-size="21" fill="#203b39">포도당·아미노산은 <tspan font-weight="700">모두</tspan>, 물·무기염류는 <tspan font-weight="700">대부분</tspan></text>
+  <line x1="50" y1="478" x2="855" y2="478" stroke="#c1cccc" stroke-width="1"/>
+  <text x="58" y="504" font-size="22" fill="#a35746" font-weight="700">분비</text>
+  <text x="150" y="504" font-size="21" fill="#203b39">혈액에 남아 있던 노폐물</text>
+  <line x1="50" y1="516" x2="855" y2="516" stroke="#c1cccc" stroke-width="1"/>
+
+  <!-- ── 오줌의 길 -->
+  <text x="50" y="553" font-size="21" fill="#203b39"><tspan fill="#966e2f" font-weight="700">오줌의 길</tspan>   콩팥동맥 → 토리 → 보먼주머니 → 세뇨관 → 콩팥깔때기 → 오줌관 → 방광 → 요도 → 몸 밖</text>
+</svg>

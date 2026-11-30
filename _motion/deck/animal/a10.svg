@@ -1,0 +1,80 @@
+<svg data-title="혈관" data-conclusion="동맥은 나가는 길, 정맥은 돌아오는 길, 모세혈관은 물질 교환 장소.">
+<text x="48" y="160" font-size="22" fill="#894833" font-weight="700">흐름</text>
+<text x="102" y="160" font-size="22" fill="#203b39" font-weight="700">심장 → 동맥 → 모세혈관 → 정맥 → 심장</text>
+<text x="145" y="222" font-size="24" fill="#bd4c53" font-weight="700" text-anchor="middle">동맥</text>
+<text x="505" y="214" font-size="24" fill="#7d4b6c" font-weight="700" text-anchor="middle">모세혈관</text>
+<text x="748" y="222" font-size="24" fill="#404a77" font-weight="700" text-anchor="middle">정맥</text>
+<path d="M50 240H236C262 240 276 262 296 262V282C276 282 262 304 236 304H50Z" fill="#e9a091" stroke="#bd4c53" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 257H238C256 257 268 266 296 266V278C268 278 256 287 238 287H50Z" fill="#f8dcd8" stroke="#bd4c53" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M588 262C610 262 626 236 652 236H856V308H652C626 308 610 282 588 282Z" fill="#c9d0e6" stroke="#404a77" stroke-width="2" stroke-linejoin="round"/>
+<path d="M588 266C612 266 628 242 654 242H856V302H654C628 302 612 278 588 278Z" fill="#dde2f0" stroke="#404a77" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M292 272H404" fill="none" stroke="#bd4c53" stroke-width="14"/>
+<path d="M290 272H406" fill="none" stroke="#f8dcd8" stroke-width="10.4"/>
+<path d="M402 272H494" fill="none" stroke="#7d4b6c" stroke-width="14"/>
+<path d="M400 272H496" fill="none" stroke="#ecdde6" stroke-width="10.4"/>
+<path d="M492 272H592" fill="none" stroke="#404a77" stroke-width="14"/>
+<path d="M490 272H594" fill="none" stroke="#dde2f0" stroke-width="10.4"/>
+<ellipse cx="312" cy="265.8" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="312" cy="278.2" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="346" cy="265.8" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="346" cy="278.2" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="380" cy="265.8" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="380" cy="278.2" rx="3.4" ry="1.2" fill="#bd4c53"/>
+<ellipse cx="414" cy="265.8" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="414" cy="278.2" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="448" cy="265.8" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="448" cy="278.2" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="482" cy="265.8" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="482" cy="278.2" rx="3.4" ry="1.2" fill="#7d4b6c"/>
+<ellipse cx="516" cy="265.8" rx="3.4" ry="1.2" fill="#404a77"/>
+<ellipse cx="516" cy="278.2" rx="3.4" ry="1.2" fill="#404a77"/>
+<ellipse cx="550" cy="265.8" rx="3.4" ry="1.2" fill="#404a77"/>
+<ellipse cx="550" cy="278.2" rx="3.4" ry="1.2" fill="#404a77"/>
+<ellipse cx="584" cy="265.8" rx="3.4" ry="1.2" fill="#404a77"/>
+<ellipse cx="584" cy="278.2" rx="3.4" ry="1.2" fill="#404a77"/>
+<path d="M712 243Q722 256 736 264M712 301Q722 288 736 280" fill="none" stroke="#5b6aa0" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M800 243Q810 256 824 264M800 301Q810 288 824 280" fill="none" stroke="#5b6aa0" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M70 272L200 272M191.9 275.9L200 272L191.9 268.1" fill="none" stroke="#bd4c53" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M664 272L700 272M692.8 275.5L700 272L692.8 268.5" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M746 272L790 272M782.8 275.5L790 272L782.8 268.5" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M832 272L852 272M844.8 275.5L852 272L844.8 268.5" fill="none" stroke="#404a77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 212C328 196 350 193 372 193C396 193 417 198 416 213C415 228 394 231 370 231C348 231 328 227 328 212Z" fill="#e7f1eb" stroke="#55815b" stroke-width="1.8"/>
+<ellipse cx="402" cy="213" rx="6.5" ry="5.2" fill="#d0e1c8" stroke="#55815b" stroke-width="1.2"/>
+<text x="361" y="219" font-size="18.5" fill="#3d6a46" text-anchor="middle">조직세포</text>
+<path d="M484 332C484 316 506 313 528 313C552 313 573 318 572 333C571 348 550 351 526 351C504 351 484 347 484 332Z" fill="#e7f1eb" stroke="#55815b" stroke-width="1.8"/>
+<ellipse cx="558" cy="333" rx="6.5" ry="5.2" fill="#d0e1c8" stroke="#55815b" stroke-width="1.2"/>
+<text x="517" y="339" font-size="18.5" fill="#3d6a46" text-anchor="middle">조직세포</text>
+<path d="M372 262L372 236M375.5 243.2L372 236L368.5 243.2" fill="none" stroke="#386c88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="386" y="255" font-size="20" fill="#386c88" font-weight="700">산소 · 영양소</text>
+<path d="M528 310L528 284M531.5 291.2L528 284L524.5 291.2" fill="none" stroke="#a35746" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="307" font-size="20" fill="#a35746" font-weight="700" text-anchor="end">이산화 탄소 · 노폐물</text>
+<line x1="48" y1="372" x2="278" y2="372" stroke="#bd4c53" stroke-width="2" stroke-linecap="round"/>
+<line x1="322" y1="372" x2="552" y2="372" stroke="#7d4b6c" stroke-width="2" stroke-linecap="round"/>
+<line x1="622" y1="372" x2="852" y2="372" stroke="#404a77" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="400" font-size="21" fill="#203b39">심장에서 나가는 혈액이 흐른다.</text>
+<text x="48" y="428" font-size="21" fill="#203b39">벽이 두껍고 탄력이 강하다.</text>
+<text x="48" y="456" font-size="21" fill="#344a48">→ 높은 혈압을 견딘다.</text>
+<text x="322" y="400" font-size="21" fill="#203b39">온몸에 그물처럼 퍼져 있다.</text>
+<text x="322" y="428" font-size="21" fill="#203b39">벽이 한 층의 세포 → 물질 교환</text>
+<text x="322" y="456" font-size="21" fill="#344a48">혈액이 느리게 흘러 교환에 유리</text>
+<text x="622" y="400" font-size="21" fill="#203b39">심장으로 돌아가는 혈액이 흐른다.</text>
+<text x="622" y="428" font-size="21" fill="#203b39">벽이 동맥보다 얇고 탄력이 약하다.</text>
+<text x="622" y="456" font-size="21" fill="#344a48">혈압이 낮아 곳곳에 판막이 있다.</text>
+<rect x="48" y="484" width="810" height="36" fill="#f6dcd3"/>
+<line x1="48" y1="484" x2="858" y2="484" stroke="#c1cccc" stroke-width="1"/>
+<line x1="48" y1="520" x2="858" y2="520" stroke="#c1cccc" stroke-width="1"/>
+<line x1="48" y1="556" x2="858" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<line x1="48" y1="484" x2="48" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<line x1="160" y1="484" x2="160" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<line x1="393" y1="484" x2="393" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<line x1="626" y1="484" x2="626" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<line x1="858" y1="484" x2="858" y2="556" stroke="#c1cccc" stroke-width="1"/>
+<text x="104" y="509" font-size="21" fill="#894833" font-weight="700" text-anchor="middle">비교</text>
+<text x="276.5" y="509" font-size="21" fill="#894833" font-weight="700" text-anchor="middle">혈관 벽 두께</text>
+<text x="509.5" y="509" font-size="21" fill="#894833" font-weight="700" text-anchor="middle">혈압</text>
+<text x="742" y="509" font-size="21" fill="#894833" font-weight="700" text-anchor="middle">흐르는 속도</text>
+<text x="104" y="545" font-size="21" fill="#65777a" text-anchor="middle">큰 순서</text>
+<text x="276.5" y="545" font-size="21" fill="#203b39" font-weight="700" text-anchor="middle">동맥 > 정맥 > 모세혈관</text>
+<text x="509.5" y="545" font-size="21" fill="#203b39" font-weight="700" text-anchor="middle">동맥 > 모세혈관 > 정맥</text>
+<text x="742" y="545" font-size="21" fill="#203b39" font-weight="700" text-anchor="middle">동맥 > 정맥 > 모세혈관</text>
+</svg>

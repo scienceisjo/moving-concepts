@@ -1,0 +1,115 @@
+<svg data-title="영양소의 흡수" data-conclusion="작은창자의 주름과 융털은 표면적을 넓혀 영양소를 효율적으로 흡수한다.">
+<path d="M70 172H170Q184 172 184 186Q184 200 170 200H82Q68 200 68 214Q68 228 82 228H170Q184 228 184 242Q184 256 170 256H82Q68 256 68 270" fill="none" stroke="#ac725f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 172H170Q184 172 184 186Q184 200 170 200H82Q68 200 68 214Q68 228 82 228H170Q184 228 184 242Q184 256 170 256H82Q68 256 68 270" fill="none" stroke="#edb79e" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="228" r="13" fill="none" stroke="#28695f" stroke-width="1.6"/>
+<text x="126" y="304" font-size="21" fill="#894833" font-weight="700" text-anchor="middle">작은창자</text>
+<path d="M170 236L214 250M207.1 251L214 250L208.9 245.2" fill="none" stroke="#65777a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="222" y="262" width="206" height="24" fill="#e9a091" stroke="#a35746" stroke-width="1.4"/>
+<path d="M222 262L224 262L226 262L228 262L230 261.4L232 259.5L234 256.5L236 252.4L238 247.5L240 242L242 236L244 230L246 224L248 218.5L250 213.6L252 209.5L254 206.5L256 204.6L258 204L260 204.6L262 206.5L264 209.5L266 213.6L268 218.5L270 224L272 230L274 236L276 242L278 247.5L280 252.4L282 256.5L284 259.5L286 261.4L288 262L290 262L292 262L294 261.8L296 260.6L298 258.1L300 254.6L302 250L304 244.8L306 239L308 233L310 227L312 221.2L314 216L316 211.4L318 207.9L320 205.4L322 204.2L324 204.2L326 205.4L328 207.9L330 211.4L332 216L334 221.2L336 227L338 233L340 239L342 244.8L344 250L346 254.6L348 258.1L350 260.6L352 261.8L354 262L356 262L358 262L360 261.4L362 259.5L364 256.5L366 252.4L368 247.5L370 242L372 236L374 230L376 224L378 218.5L380 213.6L382 209.5L384 206.5L386 204.6L388 204L390 204.6L392 206.5L394 209.5L396 213.6L398 218.5L400 224L402 230L404 236L406 242L408 247.5L410 252.4L412 256.5L414 259.5L416 261.4L418 262L420 262L422 262L424 262L426 262L428 262L428 262L222 262Z" fill="#f6c5b7" stroke="none"/>
+<path d="M227.2 262.8C222 251.9 226.7 249.7 231.8 260.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M233.3 257.8C222.7 252.3 225.1 247.7 235.7 253.2" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M236.5 251.2C225.4 246.8 227.3 242 238.5 246.4" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M239.1 244.4C227.8 240.5 229.5 235.6 240.9 239.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M241.7 237C230.3 233.2 231.9 228.3 243.3 232" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M244.2 229.4C232.8 225.6 234.5 220.7 245.8 224.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M246.6 222.3C235.3 218.1 237.1 213.2 248.4 217.4" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M249.4 214.9C238.5 209.8 240.7 205.1 251.6 210.1" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M252.7 207.8C243.9 199.7 247.4 195.9 256.3 204" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M259.1 203.6C267.3 194.9 271.1 198.4 262.9 207.2" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M263.9 209.1C274.6 203.8 276.9 208.5 266.1 213.8" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M267.1 216.1C278.3 211.8 280.1 216.7 268.9 220.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M269.7 223C281 219.2 282.7 224.1 271.3 228" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M272.2 230.5C283.6 226.8 285.2 231.7 273.8 235.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M274.7 238C286 234.2 287.7 239.1 276.3 243" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M277.1 245.1C288.3 240.8 290.1 245.7 278.9 249.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M279.9 252.2C290.6 246.9 292.9 251.6 282.1 256.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M283.1 258.8C291.3 250 295.1 253.6 286.9 262.4" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M289.4 262C289.4 250 294.6 250 294.6 262" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M296.6 260.3C286.5 253.7 289.4 249.3 299.4 255.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M300.5 253.6C289.4 249 291.5 244.2 302.5 248.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M303.6 245.8C292.3 241.9 294 236.9 305.4 240.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M306.2 238.5C294.8 234.7 296.4 229.8 307.8 233.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M308.7 230.9C297.3 227.1 298.9 222.2 310.3 226" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M311.1 223.7C299.8 219.6 301.6 214.7 312.9 218.8" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M313.9 216C303 211.1 305.1 206.4 316.1 211.2" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M317 209.3C307.3 202.2 310.3 198 320 205.1" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M322.2 203.2C327.3 192.4 332 194.6 326.8 205.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M328.3 208.2C338.9 202.6 341.3 207.2 330.7 212.8" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M331.5 214.8C342.7 210.4 344.6 215.2 333.5 219.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M334.1 221.6C345.5 217.7 347.2 222.6 335.9 226.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M336.7 229C348.1 225.3 349.7 230.2 338.3 234" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M339.2 236.6C350.5 232.7 352.2 237.7 340.8 241.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M341.6 243.7C352.9 239.6 354.7 244.4 343.4 248.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M344.4 251.1C355.3 246.1 357.5 250.8 346.6 255.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M347.7 258.2C356.6 250 360.1 253.9 351.3 262" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M353.9 262C353.9 250 359.1 250 359.1 262" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M361.6 260.3C351.5 253.7 354.4 249.3 364.4 255.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M365.5 253.6C354.4 249 356.5 244.2 367.5 248.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M368.6 245.8C357.3 241.9 359 236.9 370.4 240.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M371.2 238.5C359.8 234.7 361.4 229.8 372.8 233.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M373.7 230.9C362.3 227.1 363.9 222.2 375.3 226" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M376.1 223.7C364.8 219.6 366.6 214.7 377.9 218.8" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M378.9 216C368 211.1 370.1 206.4 381.1 211.2" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M382 209.3C372.3 202.2 375.3 198 385 205.1" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M387.2 203.2C392.3 192.4 397 194.6 391.8 205.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M393.3 208.2C403.9 202.6 406.3 207.2 395.7 212.8" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M396.5 214.8C407.7 210.4 409.6 215.2 398.5 219.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M399.1 221.6C410.5 217.7 412.2 222.6 400.9 226.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M401.7 229C413.1 225.3 414.7 230.2 403.3 234" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M404.2 236.6C415.5 232.7 417.2 237.7 405.8 241.5" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M406.6 243.7C417.9 239.6 419.7 244.4 408.4 248.6" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M409.4 251.1C420.3 246.1 422.5 250.8 411.6 255.9" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M412.7 258.2C421.6 250 425.1 253.9 416.3 262" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M418.9 262C418.9 250 424.1 250 424.1 262" fill="#f6dcd3" stroke="#a35746" stroke-width="1"/>
+<path d="M222 262L224 262L226 262L228 262L230 261.4L232 259.5L234 256.5L236 252.4L238 247.5L240 242L242 236L244 230L246 224L248 218.5L250 213.6L252 209.5L254 206.5L256 204.6L258 204L260 204.6L262 206.5L264 209.5L266 213.6L268 218.5L270 224L272 230L274 236L276 242L278 247.5L280 252.4L282 256.5L284 259.5L286 261.4L288 262L290 262L292 262L294 261.8L296 260.6L298 258.1L300 254.6L302 250L304 244.8L306 239L308 233L310 227L312 221.2L314 216L316 211.4L318 207.9L320 205.4L322 204.2L324 204.2L326 205.4L328 207.9L330 211.4L332 216L334 221.2L336 227L338 233L340 239L342 244.8L344 250L346 254.6L348 258.1L350 260.6L352 261.8L354 262L356 262L358 262L360 261.4L362 259.5L364 256.5L366 252.4L368 247.5L370 242L372 236L374 230L376 224L378 218.5L380 213.6L382 209.5L384 206.5L386 204.6L388 204L390 204.6L392 206.5L394 209.5L396 213.6L398 218.5L400 224L402 230L404 236L406 242L408 247.5L410 252.4L412 256.5L414 259.5L416 261.4L418 262L420 262L422 262L424 262L426 262L428 262" fill="none" stroke="#a35746" stroke-width="1.6"/>
+<path d="M236 182L246 222" fill="none" stroke="#65777a" stroke-width="1.2"/>
+<text x="222" y="176" font-size="20" fill="#894833" font-weight="700">주름</text>
+<path d="M408 182L398 214" fill="none" stroke="#65777a" stroke-width="1.2"/>
+<text x="398" y="176" font-size="20" fill="#894833" font-weight="700">융털</text>
+<circle cx="372" cy="214" r="11" fill="none" stroke="#28695f" stroke-width="1.6"/>
+<path d="M383 210Q430 190 478 186" fill="none" stroke="#9aa8aa" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="462" y="452" width="168" height="20" rx="3" fill="#e9a091" stroke="#a35746" stroke-width="1.4"/>
+<path d="M485 452C484 360 486 250 497 205C506 165 584 165 593 205C604 250 606 360 605 452Z" fill="#f6dcd3" stroke="#a35746" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M493 452C492 362 494 255 504 210C512 176 578 176 586 210C596 255 598 362 597 452" fill="none" stroke="#e9a091" stroke-width="1.2"/>
+<path d="M506.6 270Q545 261 583.4 268" fill="none" stroke="#bd4c53" stroke-width="1.8"/>
+<path d="M503 308Q545 299 587 306" fill="none" stroke="#bd4c53" stroke-width="1.8"/>
+<path d="M503 346Q545 337 587 344" fill="none" stroke="#bd4c53" stroke-width="1.8"/>
+<path d="M503 384Q545 375 587 382" fill="none" stroke="#bd4c53" stroke-width="1.8"/>
+<path d="M503 422Q545 413 587 420" fill="none" stroke="#bd4c53" stroke-width="1.8"/>
+<path d="M502 476V440C501 360 503 270 512 232C520 200 570 200 578 232C587 270 589 360 588 440V476" fill="none" stroke="#bd4c53" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533 476V262Q533 240 545 240Q557 240 557 262V476Z" fill="#f6eed8" stroke="none"/>
+<path d="M533 476V262Q533 240 545 240Q557 240 557 262V476" fill="none" stroke="#b66b31" stroke-width="2"/>
+<path d="M502 400L502 380M504.8 384.1L502 380L499.2 384.1" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 380L588 400M585.2 395.9L588 400L590.8 395.9" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="582.9" cy="262" r="4.2" fill="#28695f" stroke="#ffffff" stroke-width="1"/>
+<circle cx="587.5" cy="318" r="4.2" fill="#28695f" stroke="#ffffff" stroke-width="1"/>
+<circle cx="587.5" cy="404" r="4.2" fill="#28695f" stroke="#ffffff" stroke-width="1"/>
+<circle cx="545" cy="290" r="4.6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<circle cx="545" cy="350" r="4.6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<circle cx="545" cy="410" r="4.6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<circle cx="452" cy="268" r="4.2" fill="#28695f" stroke="#ffffff" stroke-width="1"/>
+<circle cx="466" cy="252" r="4.2" fill="#28695f" stroke="#ffffff" stroke-width="1"/>
+<path d="M470 272L497 284M490 284.2L497 284L492.5 278.7" fill="none" stroke="#28695f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="450" cy="338" r="4.6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<circle cx="464" cy="324" r="4.6" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<path d="M468 344L530 356M523.2 357.8L530 356L524.4 351.8" fill="none" stroke="#b66b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 478L588 494M585.4 488.6L588 494L590.6 488.6" fill="none" stroke="#bd4c53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M545 478L545 494M542.4 488.6L545 494L547.6 488.6" fill="none" stroke="#b66b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="522" font-size="22" fill="#203b39" font-weight="700">흡수된 영양소 → 심장 → 온몸의 조직세포</text>
+<path d="M648 214L592 244" fill="none" stroke="#65777a" stroke-width="1.2"/>
+<text x="652" y="222" font-size="23" fill="#bd4c53" font-weight="700">모세혈관</text>
+<circle cx="659" cy="249" r="5" fill="#28695f"/>
+<text x="671" y="256" font-size="20" fill="#203b39">물에 잘 녹는 영양소</text>
+<text x="652" y="284" font-size="20" fill="#344a48">포도당 · 아미노산 · 무기염류</text>
+<path d="M648 336L559 330" fill="none" stroke="#65777a" stroke-width="1.2"/>
+<text x="652" y="344" font-size="23" fill="#b66b31" font-weight="700">암죽관</text>
+<circle cx="659" cy="371" r="5.5" fill="#f2dc9b" stroke="#b66b31" stroke-width="1.3"/>
+<text x="671" y="378" font-size="20" fill="#203b39">지방 성분</text>
+<text x="652" y="406" font-size="20" fill="#344a48">지방산 · 모노글리세라이드</text>
+<text x="50" y="350" font-size="23" fill="#894833" font-weight="700">작은창자 안쪽 벽</text>
+<text x="50" y="382" font-size="21" fill="#203b39">주름이 많고, 주름 표면에 융털이 빽빽하다.</text>
+<text x="50" y="413" font-size="21" fill="#28695f" font-weight="700">→ 영양소와 닿는 표면적이 넓다.</text>
+<text x="50" y="466" font-size="23" fill="#894833" font-weight="700">물</text>
+<text x="80" y="466" font-size="21" fill="#203b39">대부분 작은창자에서, 남은 물은 큰창자에서 흡수</text>
+<text x="80" y="497" font-size="21" fill="#344a48">남은 찌꺼기는 항문으로 나간다(배출).</text>
+</svg>

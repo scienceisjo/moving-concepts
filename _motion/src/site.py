@@ -46,10 +46,11 @@ UNITS = [
         ('식물과 에너지', None, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
     ]),
     dict(key='a', roman='Ⅵ', name='동물과 에너지', handy='anim', ink='#894833', band='#f6d4c3', cover='a01', groups=[
-        ('소화', 'a1', [2, 3, 4, 5, 6]),
-        ('순환', 'a2', [7, 8, 9, 10]),
-        ('호흡', 'a3', [11, 12]),
-        ('배설과 세포호흡', 'a4', [13, 14, 15]),
+        ('소화', 'a1', [2, 3, 4, 5, 6, 7, 8]),          # 2026-11-30 새 판 20장
+        ('순환', 'a2', [9, 10, 11, 12]),
+        ('호흡', 'a3', [13, 14, 15]),
+        ('배설과 세포호흡', 'a4', [16, 17, 18, 19]),
+        ('단원 한 장 정리', 'all', [20]),
     ]),
 ]
 
@@ -146,6 +147,9 @@ def main():
     shutil.copytree(ROOT / 'src' / 'cuts', src_dst / 'src' / 'cuts')
     shutil.copytree(ROOT / 'scenes', src_dst / 'scenes')
     shutil.copyfile(ROOT / 'GUIDE.md', src_dst / 'GUIDE.md')
+    # 새로 그린 카드(동물과 에너지 새 판)의 몸통 SVG·설계서·카드 PDF. 미리보기 PNG·중간 파일·묶음 PDF 는 빼고 둔다.
+    if (ROOT / 'deck').exists():
+        shutil.copytree(ROOT / 'deck', src_dst / 'deck', ignore=shutil.ignore_patterns('png', 'build', '*장.pdf'))
 
     tpl = (ROOT / 'src' / 'site_template.html').read_text(encoding='utf-8')
     data = json.dumps(dict(units=units, handy=HANDY), ensure_ascii=False)

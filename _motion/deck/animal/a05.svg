@@ -1,0 +1,84 @@
+<svg data-title="소화효소의 특징" data-conclusion="각각의 소화효소는 특정 영양소에만 작용한다.">
+  <!-- 뜻·특징 -->
+  <text x="50" y="157" font-size="22" fill="#203b39"><tspan fill="#28695f" font-weight="700" font-size="23">소화효소</tspan>  크기가 큰 영양소를 작은 영양소로 분해하는 물질</text>
+  <text x="50" y="186" font-size="22" fill="#203b39"><tspan fill="#894833" font-weight="700">특정 영양소에만 작용</tspan>  아밀레이스는 녹말을 엿당으로 분해하지만 단백질은 분해하지 못한다.</text>
+
+  <!-- ── 그림 왼쪽: 아밀레이스 + 녹말 → 엿당 -->
+  <rect x="45" y="196" width="400" height="110" rx="10" fill="#fbf7ec" stroke="#e8d9b0" stroke-width="1.2"/>
+  <g id="starch">
+    <path d="M106.00 262 L100.50 271.53 H89.50 L84.00 262 L89.50 252.47 H100.50Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M126.50 262 L121.00 271.53 H110.00 L104.50 262 L110.00 252.47 H121.00Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M147.00 262 L141.50 271.53 H130.50 L125.00 262 L130.50 252.47 H141.50Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M167.50 262 L162.00 271.53 H151.00 L145.50 262 L151.00 252.47 H162.00Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M188.00 262 L182.50 271.53 H171.50 L166.00 262 L171.50 252.47 H182.50Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M208.50 262 L203.00 271.53 H192.00 L186.50 262 L192.00 252.47 H203.00Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <g id="enzA" transform="translate(125.75 261)"><path d="M0 0 C-5 -5 -23 -14 -24 -23 C-25 -31 -13 -33 0 -33 C13 -33 25 -31 24 -23 C23 -14 5 -5 0 0Z" fill="#cfe6d8" stroke="#28695f" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <text x="126" y="222" font-size="20" fill="#28695f" font-weight="700" text-anchor="middle">아밀레이스</text>
+  <text x="146" y="298" font-size="20" fill="#966e2f" font-weight="700" text-anchor="middle">녹말</text>
+  <path d="M228 262 H262" fill="none" stroke="#28695f" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M270 262 L259.5 256.8 L261.8 262 L259.5 267.2Z" fill="#28695f" stroke="#28695f" stroke-width="1" stroke-linejoin="round"/>
+  <g id="maltose">
+    <path d="M302.75 262 L297.25 271.53 H286.25 L280.75 262 L286.25 252.47 H297.25Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M323.25 262 L317.75 271.53 H306.75 L301.25 262 L306.75 252.47 H317.75Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M356.75 262 L351.25 271.53 H340.25 L334.75 262 L340.25 252.47 H351.25Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M377.25 262 L371.75 271.53 H360.75 L355.25 262 L360.75 252.47 H371.75Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M410.75 262 L405.25 271.53 H394.25 L388.75 262 L394.25 252.47 H405.25Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M431.25 262 L425.75 271.53 H414.75 L409.25 262 L414.75 252.47 H425.75Z" fill="#e8c47b" stroke="#966e2f" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <text x="356" y="298" font-size="20" fill="#966e2f" font-weight="700" text-anchor="middle">엿당</text>
+
+  <!-- ── 그림 오른쪽: 아밀레이스 + 단백질 → 분해 못 함 -->
+  <rect x="460" y="196" width="400" height="110" rx="10" fill="#f8f4fa" stroke="#ddd0e3" stroke-width="1.2"/>
+  <g id="protein">
+    <circle cx="510.0" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+    <circle cx="530.5" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+    <circle cx="551.0" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+    <circle cx="571.5" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+    <circle cx="592.0" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+    <circle cx="612.5" cy="262" r="10.5" fill="#dccbe3" stroke="#886496" stroke-width="1.6"/>
+  </g>
+  <g id="enzB" transform="translate(540.75 250) rotate(-8)"><path d="M0 0 C-5 -5 -23 -14 -24 -23 C-25 -31 -13 -33 0 -33 C13 -33 25 -31 24 -23 C23 -14 5 -5 0 0Z" fill="#cfe6d8" stroke="#28695f" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <text x="575" y="232" font-size="20" fill="#28695f" font-weight="700">아밀레이스</text>
+  <text x="561" y="298" font-size="20" fill="#886496" font-weight="700" text-anchor="middle">단백질</text>
+  <path id="crossB" d="M682 256 L694 268 M694 256 L682 268" fill="none" stroke="#c8323f" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="706" y="270" font-size="22" fill="#c8323f" font-weight="700">분해 못 함</text>
+
+  <!-- 온도 -->
+  <g id="thermo">
+    <rect x="62" y="314" width="8" height="26" rx="4" fill="#ffffff" stroke="#65777a" stroke-width="1.4"/>
+    <rect x="64.5" y="324" width="3" height="16" fill="#bd4c53"/>
+    <circle cx="66" cy="342" r="6" fill="#bd4c53" stroke="#65777a" stroke-width="1.4"/>
+  </g>
+  <text x="84" y="337" font-size="22" fill="#203b39"><tspan fill="#894833" font-weight="700">체온 정도(35~40 ℃)에서 잘 작용</tspan>  침 실험을 이 온도에서 하는 까닭</text>
+
+  <!-- 표 -->
+  <path d="M45 384 V357 Q45 350 52 350 H853 Q860 350 860 357 V384Z" fill="#f6dcd3"/>
+  <rect x="45" y="350" width="815" height="166" rx="7" fill="none" stroke="#c1cccc" stroke-width="1.2"/>
+  <path d="M215 350 V516 M420 350 V516" fill="none" stroke="#c1cccc" stroke-width="1"/>
+  <path d="M45 384 H860 M45 417 H860 M45 450 H860 M45 483 H860" fill="none" stroke="#c1cccc" stroke-width="1"/>
+  <text x="130" y="374" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">소화효소</text>
+  <text x="317" y="374" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">들어 있는 소화액</text>
+  <text x="640" y="374" font-size="22" fill="#203b39" font-weight="700" text-anchor="middle">분해하는 영양소 → 산물</text>
+
+  <text x="60" y="408" font-size="22" fill="#28695f" font-weight="700">아밀레이스</text>
+  <text x="230" y="408" font-size="22" fill="#203b39">침, 이자액</text>
+  <text x="435" y="408" font-size="22" fill="#203b39">녹말 → 엿당</text>
+
+  <text x="60" y="441" font-size="22" fill="#28695f" font-weight="700">펩신</text>
+  <text x="230" y="441" font-size="22" fill="#203b39">위액</text>
+  <text x="435" y="441" font-size="22" fill="#203b39">단백질 → 더 작은 단백질</text>
+
+  <text x="60" y="474" font-size="22" fill="#28695f" font-weight="700">트립신</text>
+  <text x="230" y="474" font-size="22" fill="#203b39">이자액</text>
+  <text x="435" y="474" font-size="22" fill="#203b39">단백질 → 더 작은 단백질</text>
+
+  <text x="60" y="507" font-size="22" fill="#28695f" font-weight="700">라이페이스</text>
+  <text x="230" y="507" font-size="22" fill="#203b39">이자액</text>
+  <text x="435" y="507" font-size="22" fill="#203b39">지방 → 지방산 + 모노글리세라이드</text>
+
+  <!-- 참고 -->
+  <rect x="45" y="531" width="54" height="29" rx="8" fill="#f6dcd3"/>
+  <text x="72" y="552" font-size="20" fill="#894833" font-weight="700" text-anchor="middle">참고</text>
+  <text x="110" y="552" font-size="21" fill="#203b39"><tspan font-weight="700">쓸개즙에는 소화효소가 없다.</tspan>  지방 덩어리를 작은 방울로 만들어 소화를 돕는다.</text>
+</svg>
