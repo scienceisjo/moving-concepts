@@ -1,9 +1,10 @@
-"""과학 119 — 중2 과학 복습 허브 만들기.
+"""과학 119 — 중1 · 중2 과학 복습 허브 만들기.
 
   python src/hub.py      ../repos/sci119/ 에 index.html 과 pdf/ 를 쓴다
 
 단원마다 보기(움직이는 개념) → 풀기(Handy Note) → 채우기(빈칸 학습실) → 손글씨 단권화 PDF 로 잇는다.
 없는 것은 칸을 만들지 않는다(식물과 에너지는 Handy Note·빈칸 학습실이 없다).
+학년(grade)마다 묶어 중1 → 중2 차례로 보여 준다. 움직이는 개념(site.py)에 없는 단원은 meta 에 이름 · 색을 적는다.
 """
 import datetime
 import json
@@ -26,8 +27,10 @@ NOTE_CHECK = ROOT.parent / 'repos' / 'note-check'          # Handy Note 저장�
 GH = 'https://scienceisjo.github.io/'
 PLANT_PDF = Path('C:/Users/user/Documents/Codex/2026-11-26/new-chat/outputs/생물_복습자료_단원별/Ⅴ_식물과_에너지_손글씨_단권화.pdf')
 
-# 교과서 차례대로. handy = Handy Note 단원 id, recall = 빈칸 학습실 경로, pdf = 손글씨 단권화
+# 학년 · 교과서 차례대로. handy = Handy Note 단원 id, recall = 빈칸 학습실 경로, pdf = 손글씨 단권화, grade = 학년(없으면 2)
 UNITS = [
+    dict(key='t', grade=1, handy='solar', recall=None, pdf=GH + 'note-check/notes/solar.pdf',
+         meta=dict(roman='Ⅶ', name='태양계', ink='#2f5d8a', band='#cfe0f1')),   # 2026-11-30 중1 태양계(Handy Note 180문제, 움직이는 개념 카드는 아직 없음)
     dict(key='p', handy=None, recall=None, pdf='pdf/plant.pdf'),
     dict(key='a', handy='anim', recall=None, pdf=GH + 'note-check/notes/animal.pdf'),
     dict(key='e', handy='elec', recall=GH + 'recall/#/electric', pdf=GH + 'note-check/notes/electric.pdf'),
@@ -53,8 +56,8 @@ def main():
     counts = handy_counts()
     units = []
     for u in UNITS:
-        m = meta[u['key']]
-        cards = len([c for c in build.TITLES if c[0] == u['key'] and ok(c)])
+        m = u.get('meta') or meta[u['key']]
+        cards = len([c for c in build.TITLES if c[0] == u['key'] and ok(c)]) if u['key'] in meta else 0
         steps = []
         if cards:
             steps.append(dict(k='보기', name='움직이는 개념', sub=f'그림이 움직이는 카드 {cards}장', href=f"{GH}moving-concepts/?unit={u['key']}"))
@@ -63,7 +66,7 @@ def main():
             steps.append(dict(k='풀기', name='Handy Note', sub=f'틀린 설명 고르기 · OX퀴즈' + (f' · {n}문제' if n else ''), href=f"{GH}note-check/?u={u['handy']}&c=all"))
         if u['recall']:
             steps.append(dict(k='채우기', name='빈칸 학습실', sub='손글씨 노트의 빈칸 채우기 · 상중하', href=u['recall']))
-        units.append(dict(roman=m['roman'], name=m['name'], ink=m['ink'], band=m['band'], steps=steps, pdf=u['pdf']))
+        units.append(dict(grade=u.get('grade', 2), roman=m['roman'], name=m['name'], ink=m['ink'], band=m['band'], steps=steps, pdf=u['pdf']))
 
     HUB.mkdir(parents=True, exist_ok=True)
     (HUB / 'pdf').mkdir(exist_ok=True)
@@ -76,7 +79,7 @@ def main():
     (HUB / 'index.html').write_text(html, encoding='utf-8')
     print('과학 119 →', HUB, f'(index.html {len(html) // 1024} KB)')
     for u in units:
-        print(' ', u['roman'], u['name'], '·', ' / '.join(s['k'] for s in u['steps']), '· PDF')
+        print('  중%d' % u['grade'], u['roman'], u['name'], '·', ' / '.join(s['k'] for s in u['steps']), '· PDF')
 
 
 if __name__ == '__main__':
