@@ -1,0 +1,3 @@
+#vChip,#rChip{left:50%;top:978px;transform:translateX(-50%);font-size:50px;gap:12px;border-color:#345f8b;color:#345f8b}
+#vChip b,#rChip b{font-weight:normal;font-size:60px;color:#a44c44;min-width:84px;text-align:center}
+#vChip .to,#rChip .to{color:#6a767c;margin:0 10px}

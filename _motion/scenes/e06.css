@@ -1,0 +1,8 @@
+#tapChip,#wChip{left:50%;top:970px;transform:translateX(-50%);font-size:52px;gap:16px}
+#tapChip{border-color:#345f8b;color:#233c59}
+.sw{display:inline-block;width:96px;height:50px;border:2.5px solid #252d31;border-radius:28px;position:relative;background:#ece8df;flex:none}
+.sw i{position:absolute;left:4px;top:4px;width:42px;height:42px;border-radius:50%;background:#6a767c}
+.bar{display:inline-block;width:200px;height:30px;border:2.5px solid #252d31;border-radius:10px;position:relative;background:#ece8df;overflow:hidden;flex:none;margin-right:12px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#6a767c}
+.bar.cur{margin-right:0}
+.bar.cur i{background:#345f8b}

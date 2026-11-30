@@ -1,0 +1,5 @@
+#dChip{left:50%;top:962px;transform:translateX(-50%);font-size:54px;gap:20px}
+#dChip .trk{display:inline-block;position:relative;width:160px;height:40px;flex:none}
+#dChip .trk::before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;background:#6a767c}
+#dChip .trk i{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:#a44c44}
+#dChip b{font-weight:normal;min-width:150px;text-align:left}

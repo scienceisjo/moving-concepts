@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>움직이는 개념 · 중2 과학</title>
+<meta name="description" content="그림이 움직이는 중2 과학 개념 카드. 카드를 보고 나서 Handy Note에서 그 범위 문제를 풀어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="움직이는 개념 · 중2 과학">
+<meta property="og:description" content="그림이 움직이는 개념 카드를 보고, Handy Note에서 그 범위 문제를 풀어요.">
+<meta property="og:image" content="{{BASE}}thumbs/e15.jpg">
+<meta property="og:url" content="{{BASE}}">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:"Hand";src:url(data:font/woff2;base64,{{FONT}}) format("woff2");font-display:swap}
+:root{--ink:#1d2326;--soft:#5a6569;--line:#cfd6d2;--grid:#edf1ee;--u:#3f7a62;--band:#b0e98d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Hand","Malgun Gothic",sans-serif;font-size:19px;line-height:1.45;
+  background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--u);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 8px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;color:var(--soft)}
+h1{font-size:48px;line-height:1.1;margin:14px 0 8px;font-weight:normal}
+h1 span{background:linear-gradient(transparent 55%,var(--band) 55%,var(--band) 92%,transparent 92%);padding:0 6px}
+.lead{margin:0 0 18px;font-size:19px;color:var(--soft)}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.unit{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 12px 10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;box-shadow:3px 4px 0 rgba(29,35,38,.12)}
+.unit b{font-weight:normal;font-size:21px}
+.unit small{font-size:15px;color:var(--soft)}
+.unit[aria-pressed="true"]{background:var(--ub);border-color:var(--uc)}
+@media (max-width:640px){.units{grid-template-columns:1fr 1fr}h1{font-size:40px}}
+.uhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin:26px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--u)}
+.uhead h2{margin:0;font-weight:normal;font-size:32px;line-height:1.15}
+.uhead h2 small{font-size:17px;color:var(--soft);margin-left:6px}
+.handy{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:2px solid var(--u);color:var(--u);border-radius:999px;padding:4px 14px 5px;background:#fff;font-size:17px;white-space:nowrap}
+.handy:hover{background:var(--band)}
+.handy svg{width:17px;height:17px;flex:none}
+.cover{display:flex;align-items:center;gap:14px;margin:14px 0 2px;text-decoration:none;max-width:520px}
+.cover img{width:180px;height:auto;aspect-ratio:5/4;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.cover span{font-size:18px;color:var(--soft)}
+.cover b{display:block;font-weight:normal;color:var(--ink);font-size:21px}
+section.ch{margin:22px 0 4px}
+.ch h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin:0 0 10px;font-weight:normal;font-size:24px}
+.ch h3 span{background:linear-gradient(transparent 60%,var(--band) 60%);padding:0 3px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card .t{font-size:16px}}
+.card{display:block;height:100%;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(29,35,38,.12);border-color:var(--u)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:5/4;background:#f5f7f6;border-bottom:1.5px solid var(--line)}
+.card .t{display:flex;gap:7px;padding:7px 10px 10px;font-size:17px;line-height:1.3}
+.card .no{color:var(--u);flex:none}
+.empty{color:var(--soft);font-size:17px;margin:8px 0}
+footer.note{max-width:1080px;margin:28px auto 0;padding:0 18px;font-size:15px;color:var(--soft)}
+
+/* 카드 보기 */
+#viewer{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vtop{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1.5px solid var(--line)}
+.vtop .where{flex:1;min-width:0;color:var(--soft);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px 5px;cursor:pointer;font-size:17px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1f4f2}
+.btn svg{width:16px;height:16px;flex:none}
+.btn[disabled]{opacity:.35;cursor:default}
+.vstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 10px}
+#vFrame{display:block;border:0;background:#fff;aspect-ratio:5/4;width:min(100%,calc((100vh - 200px) * 1.25));box-shadow:0 0 0 1.5px var(--line);border-radius:4px}
+@supports (height:100dvh){#vFrame{width:min(100%,calc((100dvh - 200px) * 1.25))}}
+.vbottom{padding:6px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.vtitle{font-size:19px;text-align:center;line-height:1.3}
+.vtitle .no{color:var(--u);margin-right:6px}
+.vrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#vHandy{font-size:18px;padding:6px 16px 7px}
+#vHandy.on{background:var(--band);animation:nudge .5s ease 2}
+#vNext.on{background:var(--band);border-color:var(--u)}
+.vhint{font-size:15px;color:var(--soft);min-height:1.2em;text-align:center}
+/* 가로로 눕힌 휴대폰처럼 낮은 화면: 단추를 카드 오른쪽으로 */
+@media (max-height:540px) and (min-aspect-ratio:4/3){
+  #viewer{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:auto minmax(0,1fr)}
+  .vtop{grid-column:1/3;padding:5px 10px}
+  .vstage{padding:4px 6px}
+  #vFrame{width:min(100%,calc((100vh - 56px) * 1.25))}
+  @supports (height:100dvh){#vFrame{width:min(100%,calc((100dvh - 56px) * 1.25))}}
+  .vbottom{justify-content:center;padding:6px 10px 6px 0;gap:6px}
+  .vtitle{font-size:16px}
+  .vrow{flex-direction:column;align-items:stretch;gap:6px}
+  .vrow .btn{justify-content:center}
+  #vHandy{white-space:normal;font-size:16px;text-align:center;justify-content:center}
+}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>중2 과학</span><span>@science_is_jo</span></div>
+  <h1><span>움직이는 개념</span></h1>
+  <p class="lead">카드를 누르면 그림이 움직여요. 다 보고 나면 Handy Note에서 그 범위 문제를 바로 풀 수 있어요.</p>
+  <nav class="units" id="units" aria-label="단원 고르기"></nav>
+  <main id="list"></main>
+</div>
+<footer class="note">카드는 선생님의 손글씨 개념 노트와 같은 내용이에요. 인스타그램 @science_is_jo 에 같은 카드가 올라가 있어요.</footer>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vtop">
+    <button class="btn" id="vBack" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg>목록</button>
+    <span class="where" id="vWhere"></span>
+    <button class="btn" id="vCopy" type="button">링크 복사</button>
+  </div>
+  <div class="vstage"><iframe id="vFrame" title="움직이는 개념 카드" allow="fullscreen"></iframe></div>
+  <div class="vbottom">
+    <div class="vtitle" id="vTitle"></div>
+    <div class="vrow">
+      <button class="btn" id="vPrev" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg>이전</button>
+      <button class="btn" id="vReplay" type="button">다시 보기</button>
+      <button class="btn" id="vToggle" type="button">멈춤</button>
+      <button class="btn" id="vNext" type="button">다음<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    </div>
+    <a class="btn handy" id="vHandy" href="#"></a>
+    <div class="vhint" id="vHint" aria-live="polite"></div>
+  </div>
+</div>
+
+<footer id="app-credit" style="width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: {{TODAY}}</span></footer>
+
+<script>
+"use strict";
+const D = {{DATA}};
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10.5 5l5 5-5 5"/></svg>';
+
+/* 단원마다 보는 순서: 표지 → 중단원 차례 */
+const BY = {};
+D.units.forEach(u => {
+  u.list = [];
+  if (u.cover) u.list.push({ id: u.cover, no: 1, label: '표지', title: '단원 표지', handy: u.handyAll, group: '단원 표지' });
+  u.groups.forEach(g => g.cards.forEach(c => u.list.push(Object.assign({}, c, { handy: g.handy, group: g.name }))));
+  u.list.forEach((c, i) => { c.unit = u; c.i = i; BY[c.id] = c; });
+});
+
+const KEY = 'moving-concepts-v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+const save = o => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(load(), o))); } catch (e) { /* 저장이 막혀도 그대로 쓴다 */ } };
+const urlUnit = new URLSearchParams(location.search).get('unit');
+let cur = D.units.find(u => u.key === urlUnit || u.name === urlUnit) || D.units.find(u => u.key === load().unit) || D.units[0];
+
+function paint(u) {
+  const r = document.documentElement.style;
+  r.setProperty('--u', u.ink); r.setProperty('--band', u.band);
+}
+function renderUnits() {
+  $('#units').innerHTML = D.units.map(u =>
+    `<button class="unit" type="button" data-u="${u.key}" aria-pressed="${u === cur}" style="--uc:${u.ink};--ub:${u.band}">` +
+    `<b>${esc(u.roman + ' ' + u.name)}</b><small>카드 ${u.list.length}장</small></button>`).join('');
+}
+function cardHTML(c) {
+  return `<li><a class="card" href="#${c.id}"><img src="thumbs/${c.id}.jpg" alt="" loading="lazy" width="560" height="448">` +
+    `<span class="t"><span class="no">${esc(c.label)}</span><span>${esc(c.title)}</span></span></a></li>`;
+}
+function renderList() {
+  const u = cur;
+  let h = `<div class="uhead"><h2>${esc(u.roman + '. ' + u.name)}<small>카드 ${u.list.length}장</small></h2>` +
+    (u.handyAll ? `<a class="handy" href="${esc(u.handyAll)}">단원 전체 문제 풀기 · Handy Note ${ARROW}</a>` : '') + '</div>';
+  if (u.cover) h += `<a class="cover" href="#${u.cover}"><img src="thumbs/${u.cover}.jpg" alt="" loading="lazy" width="560" height="448"><span><b>단원 표지</b>이 단원을 여는 한 장</span></a>`;
+  u.groups.forEach(g => {
+    h += `<section class="ch"><h3><span>${esc(g.name)}</span>` +
+      (g.handy ? `<a class="handy" href="${esc(g.handy)}">이 범위 문제 풀기 ${ARROW}</a>` : '') + `</h3>` +
+      `<ol class="grid">${g.cards.map(c => cardHTML(BY[c.id])).join('')}</ol></section>`;
+  });
+  if (!u.list.length) h += '<p class="empty">이 단원 카드는 아직 준비 중이에요.</p>';
+  $('#list').innerHTML = h;
+}
+function setUnit(u, keepScroll) {
+  cur = u; paint(u); save({ unit: u.key }); renderUnits(); renderList();
+  if (!keepScroll) $('#units').scrollIntoView({ block: 'nearest' });
+}
+$('#units').addEventListener('click', e => {
+  const b = e.target.closest('.unit'); if (!b) return;
+  setUnit(D.units.find(u => u.key === b.dataset.u));
+});
+
+/* ── 카드 보기 ── 주소 끝 #e05 처럼 카드 id 를 붙이면 그 카드가 열린다 */
+const V = { el: $('#viewer'), frame: $('#vFrame'), card: null, fromList: false, lastFocus: null };
+function show(c) {
+  V.card = c;
+  if (c.unit !== cur) setUnit(c.unit, true);
+  const u = c.unit;
+  $('#vWhere').textContent = `${u.roman}. ${u.name} · ${c.group}`;
+  $('#vTitle').innerHTML = `<span class="no">${esc(c.label)}</span>${esc(c.title)}`;
+  document.title = `${c.title} · 움직이는 개념`;
+  V.frame.src = `cards/${c.id}.html`;
+  $('#vPrev').disabled = c.i === 0;
+  $('#vNext').disabled = c.i === u.list.length - 1;
+  const hy = $('#vHandy');
+  if (c.handy) {
+    hy.hidden = false; hy.href = c.handy;
+    hy.innerHTML = (c.handy.endsWith('c=all') ? '단원 전체 문제 풀기' : `「${esc(c.group)}」 문제 풀기`) + ' · Handy Note ' + ARROW;
+  } else hy.hidden = true;
+  hy.classList.remove('on'); $('#vNext').classList.remove('on');
+  $('#vToggle').textContent = '멈춤'; $('#vToggle').disabled = false;
+  $('#vHint').textContent = innerWidth < 600 && innerHeight > innerWidth ? '휴대폰을 가로로 돌리면 크게 보여요.' : '';
+  if (V.el.hidden) { V.lastFocus = document.activeElement; V.el.hidden = false; document.body.style.overflow = 'hidden'; $('#vBack').focus(); }
+}
+function hide() {
+  V.el.hidden = true; V.frame.src = 'about:blank'; V.card = null;
+  document.body.style.overflow = ''; document.title = '움직이는 개념 · 중2 과학';
+  if (V.lastFocus && V.lastFocus.focus) V.lastFocus.focus();
+}
+function route() {
+  const c = BY[location.hash.slice(1)];
+  if (c) show(c); else if (!V.el.hidden) hide();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (a && BY[a.getAttribute('href').slice(1)]) V.fromList = true;
+});
+window.addEventListener('hashchange', route);
+function close() {
+  if (V.fromList) { V.fromList = false; history.back(); }
+  else { history.replaceState(null, '', location.pathname + location.search); hide(); }
+}
+function go(d) {
+  const c = V.card; if (!c) return;
+  const n = c.unit.list[c.i + d]; if (!n) return;
+  history.replaceState(null, '', '#' + n.id); show(n);
+}
+$('#vBack').addEventListener('click', close);
+$('#vPrev').addEventListener('click', () => go(-1));
+$('#vNext').addEventListener('click', () => go(1));
+const tell = type => { try { V.frame.contentWindow.postMessage({ type }, '*'); } catch (e) { /* */ } };
+$('#vReplay').addEventListener('click', () => tell('motion-replay'));
+$('#vToggle').addEventListener('click', () => tell('motion-toggle'));
+$('#vCopy').addEventListener('click', () => {
+  const url = location.origin + location.pathname + '#' + (V.card ? V.card.id : '');
+  const done = () => { $('#vHint').textContent = '이 카드로 바로 오는 링크를 복사했어요.'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('링크', url)); else prompt('링크', url);
+});
+window.addEventListener('message', e => {
+  if (e.source !== V.frame.contentWindow) return;
+  const d = e.data || {};
+  if (d.type === 'motion-start') {
+    $('#vHandy').classList.remove('on'); $('#vNext').classList.remove('on'); $('#vToggle').textContent = '멈춤'; $('#vToggle').disabled = false; $('#vHint').textContent = '';
+  } else if (d.type === 'motion-paused') $('#vToggle').textContent = '계속';
+  else if (d.type === 'motion-playing') $('#vToggle').textContent = '멈춤';
+  else if (d.type === 'motion-end') {
+    $('#vToggle').disabled = true;
+    if (V.card && V.card.handy) { $('#vHandy').classList.add('on'); $('#vHint').textContent = '다 봤으면 Handy Note에서 문제로 확인해 봐요.'; }
+    else if (!$('#vNext').disabled) { $('#vNext').classList.add('on'); $('#vHint').textContent = '다음 카드로 넘어가요.'; }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (V.el.hidden) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === ' ' && e.target === document.body) { tell('motion-toggle'); e.preventDefault(); }
+});
+
+paint(cur); renderUnits(); renderList(); route();
+</script>
+</body>
+</html>

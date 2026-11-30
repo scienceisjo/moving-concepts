@@ -1,0 +1,7 @@
+#cA,#cB{left:50%;transform:translateX(-50%);font-size:54px;gap:14px;border-color:#233c59;color:#233c59}
+#cA{top:838px}
+#cB{top:950px}
+#cA b,#cB b{font-weight:normal;font-size:66px;color:#b45834;min-width:96px;text-align:center}
+#cA .gap{width:18px}
+#cA svg{width:84px;height:84px;flex:none;margin:-14px 0}
+#seeStar{fill:#ffd749;stroke:#b28200;stroke-width:2;stroke-linejoin:round}

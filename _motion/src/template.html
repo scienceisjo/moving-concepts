@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+@font-face{font-family:"Hand";src:url(data:font/ttf;base64,{{FONT}}) format("truetype");}
+html,body{margin:0;height:100%;background:#23272b;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1350px;height:1080px;overflow:hidden;background:#fff;transform-origin:0 0;cursor:pointer}
+#stage>svg{position:absolute;left:0;top:0;width:1350px;height:1080px;display:block}
+#over text{font-family:"Hand",sans-serif}
+#hud{position:absolute;left:0;top:0;width:1350px;height:1080px;font-family:"Hand",sans-serif;color:#121718;pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:18px;padding:10px 26px 12px 22px;background:#fffdf8;border:2.5px solid #252d31;border-radius:22px;font-size:46px;line-height:1;white-space:nowrap;box-shadow:5px 6px 0 rgba(37,45,49,.13)}
+.chip small{font-size:34px;color:#465154}
+#hud .chip{zoom:.82}
+#endNote{position:absolute;left:790px;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:15px;padding:10px 28px 12px 22px;background:#252d31;color:#fffdf8;border-radius:32px;font-family:"Hand",sans-serif;font-size:37px;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 5px 14px rgba(20,25,28,.2)}
+#endNote i{display:block;width:19px;height:25px;border-left:6px solid #fffdf8;border-right:6px solid #fffdf8;box-sizing:border-box;flex:none}
+{{CSS}}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="card" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="{{VB}}" preserveAspectRatio="none">
+{{CARD}}
+</svg>
+<svg id="over" xmlns="http://www.w3.org/2000/svg" viewBox="{{VB}}" preserveAspectRatio="none"></svg>
+<div id="hud"></div>
+</div>
+<script>window.CARD = {{CARDJSON}};</script>
+<script>
+{{RUNTIME}}
+</script>
+<script>
+{{SCENE}}
+</script>
+</body>
+</html>

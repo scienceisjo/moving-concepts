@@ -1,0 +1,8 @@
+#ruleChip{left:50%;top:962px;transform:translateX(-50%);font-size:50px;gap:30px}
+.it{display:flex;align-items:center;gap:10px}
+.it svg{width:44px;height:44px;flex:none}
+.it path{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.it small{font-size:32px;color:#fffcf7;background:#465154;border-radius:10px;padding:3px 8px 5px}
+#cB{color:#345f8b}#cB path{stroke:#345f8b}
+#cI{color:#a44c44}#cI path{stroke:#a44c44}
+#cF{color:#3f7a62}#cF path{stroke:#3f7a62}

@@ -1,0 +1,5 @@
+#temp{left:50%;top:936px;transform:translateX(-50%);font-size:56px;gap:20px;border-color:#233c59;color:#233c59}
+#temp svg{width:84px;height:84px;flex:none;margin:-8px 0}
+#tStar{stroke:#233c59;stroke-width:2.2;stroke-linejoin:round}
+#temp .bar{display:block;width:320px;height:32px;border:2.5px solid #233c59;border-radius:18px;background:#ece8df;overflow:hidden;flex:none}
+#temp .bar i{display:block;height:100%;width:100%;background:#325579}

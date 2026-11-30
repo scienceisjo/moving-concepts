@@ -1,0 +1,5 @@
+#eChip{left:50%;top:950px;transform:translateX(-50%);font-size:58px;gap:14px;border-color:#345f8b;color:#233c59}
+#eChip b{font-weight:normal;font-size:74px;color:#a44c44;text-align:right;display:inline-block;transform-origin:70% 60%}
+#eSec{min-width:100px;margin-right:4px}
+#eJ{min-width:176px;margin-right:6px}
+#eChip i{width:2.5px;height:54px;background:#b9c4cc;margin:0 12px}

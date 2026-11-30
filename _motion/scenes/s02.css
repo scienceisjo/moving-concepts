@@ -1,0 +1,5 @@
+#pxChip{left:50%;top:962px;transform:translateX(-50%);font-size:52px;gap:18px;border-color:#233c59;color:#233c59}
+#pxChip .gauge{display:inline-block;width:190px;height:34px;border:2.5px solid #233c59;border-radius:11px;position:relative;overflow:hidden;background:#eef2f6;flex:none}
+#pxChip .gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:#286ca6}
+#pxChip .px{margin-left:14px}
+#pxVal{font-weight:normal;font-size:64px;color:#b45834;min-width:104px;text-align:right}

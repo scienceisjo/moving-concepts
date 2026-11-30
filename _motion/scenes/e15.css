@@ -1,0 +1,5 @@
+#swChip,#acChip{left:50%;top:962px;transform:translateX(-50%);font-size:56px}
+.sw{display:inline-block;width:96px;height:50px;border:2.5px solid #252d31;border-radius:28px;position:relative;background:#ece8df;flex:none}
+.sw i{position:absolute;left:4px;top:4px;width:42px;height:42px;border-radius:50%;background:#6a767c}
+#acChip svg{width:150px;height:50px;flex:none}
+#acChip path{fill:none;stroke:#a44c44;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}

@@ -1,0 +1,6 @@
+#cChip{left:50%;top:950px;transform:translateX(-50%);font-size:56px;gap:16px;border-color:#a44c44;color:#5d2a25}
+#cChip svg{width:76px;height:76px;flex:none}
+#cChip circle{fill:none;stroke:#a44c44;stroke-width:2.2}
+#cChip #cDot{fill:#a44c44;stroke:none}
+#cChip path{fill:none;stroke:#a44c44;stroke-width:2.4;stroke-linecap:round}
+#cChip b{font-weight:normal;color:#a44c44;min-width:250px}

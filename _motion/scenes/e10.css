@@ -1,0 +1,6 @@
+#tChip{left:50%;top:940px;transform:translateX(-50%);font-size:64px;gap:18px;border-color:#345f8b;color:#233c59}
+#tChip b{font-weight:normal;font-size:84px;color:#121718;min-width:118px;text-align:right}
+#tChip svg{width:78px;height:78px;flex:none}
+#tChip circle{fill:#fffdf8;stroke:#252d31;stroke-width:3.2}
+#tChip path{fill:none;stroke:#252d31;stroke-width:2.6;stroke-linecap:round}
+#tChip #tHand{stroke:#a44c44;stroke-width:4.4}

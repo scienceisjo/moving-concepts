@@ -1,0 +1,6 @@
+#curChip{left:50%;top:962px;transform:translateX(-50%);font-size:54px;gap:20px}
+.gauge{display:inline-block;width:210px;height:36px;border:2.5px solid #252d31;border-radius:11px;position:relative;overflow:hidden;background:#ece8df;flex:none}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:#a44c44}
+#dirBox{display:flex;align-items:center;gap:12px;margin-left:10px}
+#dirBox svg{width:40px;height:56px;flex:none}
+#dirArr{fill:none;stroke:#a44c44;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transform-origin:20px 28px}
