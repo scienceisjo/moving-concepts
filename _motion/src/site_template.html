@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>움직이는 개념 · 중2 과학</title>
+<title>애니메이션 단권화 총정리본 · 중2 과학</title>
 <meta name="description" content="그림이 움직이는 중2 과학 개념 카드. 카드를 보고 나서 Handy Note에서 그 범위 문제를 풀어요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="움직이는 개념 · 중2 과학">
+<meta property="og:title" content="애니메이션 단권화 총정리본 · 중2 과학">
 <meta property="og:description" content="그림이 움직이는 개념 카드를 보고, Handy Note에서 그 범위 문제를 풀어요.">
 <meta property="og:image" content="{{BASE}}thumbs/e15.jpg">
 <meta property="og:url" content="{{BASE}}">
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;color:var(--soft)}
 .top a.hub{color:inherit;text-decoration:none;border-bottom:1.5px dashed currentColor}
 h1{font-size:48px;line-height:1.1;margin:14px 0 8px;font-weight:normal}
-h1 span{background:linear-gradient(transparent 55%,var(--band) 55%,var(--band) 92%,transparent 92%);padding:0 6px}
+h1 span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 55%,var(--band) 55%,var(--band) 92%,transparent 92%);padding:0 6px}
 .lead{margin:0 0 18px;font-size:19px;color:var(--soft)}
 .units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .unit{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 12px 10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;box-shadow:3px 4px 0 rgba(29,35,38,.12)}
@@ -96,7 +96,7 @@ footer.note{max-width:1080px;margin:28px auto 0;padding:0 18px;font-size:15px;co
 <body>
 <div class="wrap">
   <div class="top"><a class="hub" href="https://scienceisjo.github.io/sci119/">과학 119 · 중2 과학</a><span>@science_is_jo</span></div>
-  <h1><span>움직이는 개념</span></h1>
+  <h1><span>애니메이션 단권화 총정리본</span></h1>
   <p class="lead">카드를 누르면 그림이 움직여요. 다 보고 나면 Handy Note에서 그 범위 문제를 바로 풀 수 있어요.</p>
   <nav class="units" id="units" aria-label="단원 고르기"></nav>
   <main id="list"></main>
@@ -109,7 +109,7 @@ footer.note{max-width:1080px;margin:28px auto 0;padding:0 18px;font-size:15px;co
     <span class="where" id="vWhere"></span>
     <button class="btn" id="vCopy" type="button">링크 복사</button>
   </div>
-  <div class="vstage"><iframe id="vFrame" title="움직이는 개념 카드" allow="fullscreen"></iframe></div>
+  <div class="vstage"><iframe id="vFrame" title="애니메이션 단권화 총정리본 카드" allow="fullscreen"></iframe></div>
   <div class="vbottom">
     <div class="vtitle" id="vTitle"></div>
     <div class="vrow">
@@ -191,7 +191,7 @@ function show(c) {
   const u = c.unit;
   $('#vWhere').textContent = `${u.roman}. ${u.name} · ${c.group}`;
   $('#vTitle').innerHTML = `<span class="no">${esc(c.label)}</span>${esc(c.title)}`;
-  document.title = `${c.title} · 움직이는 개념`;
+  document.title = `${c.title} · 애니메이션 단권화 총정리본`;
   V.frame.src = `cards/${c.id}.html`;
   $('#vPrev').disabled = c.i === 0;
   $('#vNext').disabled = c.i === u.list.length - 1;
@@ -207,7 +207,7 @@ function show(c) {
 }
 function hide() {
   V.el.hidden = true; V.frame.src = 'about:blank'; V.card = null;
-  document.body.style.overflow = ''; document.title = '움직이는 개념 · 중2 과학';
+  document.body.style.overflow = ''; document.title = '애니메이션 단권화 총정리본 · 중2 과학';
   if (V.lastFocus && V.lastFocus.focus) V.lastFocus.focus();
 }
 function route() {

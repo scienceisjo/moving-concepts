@@ -1,4 +1,4 @@
-"""움직이는 개념 — 모아 보기 사이트 만들기.
+"""애니메이션 단권화 총정리본(옛 이름 「움직이는 개념」) — 모아 보기 사이트 만들기.
 
   python src/site.py            out/ 의 카드 HTML 을 모아 SITE 폴더에 index.html · cards/ · thumbs/ 를 쓴다
   python src/site.py --check    카드 HTML 이 다 있는지만 본다

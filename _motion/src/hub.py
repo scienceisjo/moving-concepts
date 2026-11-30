@@ -2,9 +2,9 @@
 
   python src/hub.py      ../repos/sci119/ 에 index.html 과 pdf/ 를 쓴다
 
-단원마다 보기(움직이는 개념) → 풀기(Handy Note) → 채우기(빈칸 학습실) → 손글씨 단권화 PDF 로 잇는다.
+단원마다 보기(애니메이션 단권화 총정리본) → 풀기(Handy Note) → 채우기(빈칸 학습실) → 손글씨 단권화 PDF 로 잇는다.
 없는 것은 칸을 만들지 않는다(식물과 에너지는 Handy Note·빈칸 학습실이 없다).
-학년(grade)마다 묶어 중1 → 중2 차례로 보여 준다. 움직이는 개념(site.py)에 없는 단원은 meta 에 이름 · 색을 적는다.
+학년(grade)마다 묶어 중1 → 중2 차례로 보여 준다. 애니메이션 단권화 총정리본(site.py)에 없는 단원은 meta 에 이름 · 색을 적는다.
 """
 import datetime
 import json
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import importlib.util  # noqa: E402
-# 움직이는 개념 사이트(src/site.py)의 단원 정보·글꼴 자르기를 같이 쓴다. 이름이 파이썬 기본 모듈 site 와 같아 경로로 불러온다.
+# 애니메이션 단권화 총정리본 사이트(src/site.py)의 단원 정보·글꼴 자르기를 같이 쓴다. 이름이 파이썬 기본 모듈 site 와 같아 경로로 불러온다.
 _spec = importlib.util.spec_from_file_location('mc_site', Path(__file__).resolve().parent / 'site.py')
 mc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mc)
@@ -30,7 +30,7 @@ PLANT_PDF = Path('C:/Users/user/Documents/Codex/2026-11-26/new-chat/outputs/생�
 # 학년 · 교과서 차례대로. handy = Handy Note 단원 id, recall = 빈칸 학습실 경로, pdf = 손글씨 단권화, grade = 학년(없으면 2)
 UNITS = [
     dict(key='t', grade=1, handy='solar', recall=None, pdf=GH + 'note-check/notes/solar.pdf',
-         meta=dict(roman='Ⅶ', name='태양계', ink='#2f5d8a', band='#cfe0f1')),   # 2026-11-30 중1 태양계(Handy Note 180문제, 움직이는 개념 카드는 아직 없음)
+         meta=dict(roman='Ⅶ', name='태양계', ink='#2f5d8a', band='#cfe0f1')),   # 2026-11-30 중1 태양계(Handy Note 180문제, 애니메이션 단권화 총정리본 카드는 아직 없음)
     dict(key='p', handy=None, recall=None, pdf='pdf/plant.pdf'),
     dict(key='a', handy='anim', recall=None, pdf=GH + 'note-check/notes/animal.pdf'),
     dict(key='e', handy='elec', recall=GH + 'recall/#/electric', pdf=GH + 'note-check/notes/electric.pdf'),
@@ -60,7 +60,7 @@ def main():
         cards = len([c for c in build.TITLES if c[0] == u['key'] and ok(c)]) if u['key'] in meta else 0
         steps = []
         if cards:
-            steps.append(dict(k='보기', name='움직이는 개념', sub=f'그림이 움직이는 카드 {cards}장', href=f"{GH}moving-concepts/?unit={u['key']}"))
+            steps.append(dict(k='보기', name='애니메이션 단권화 총정리본', sub=f'그림이 움직이는 카드 {cards}장', href=f"{GH}moving-concepts/?unit={u['key']}"))
         if u['handy']:
             n = counts.get(u['handy'])
             steps.append(dict(k='풀기', name='Handy Note', sub=f'틀린 설명 고르기 · OX퀴즈' + (f' · {n}문제' if n else ''), href=f"{GH}note-check/?u={u['handy']}&c=all"))
