@@ -1,8 +1,8 @@
 /* 동물과 에너지 3쪽 · 영양소 검출 반응: 밥물·증류수에 같은 아이오딘 용액 → 밥물만 청람색, 아래 세 검사도 색 변화 */
 (function () {
   const T = {
-    pan0: 2.75, pan1: 3.45, low0: 4.25, low1: 5.0, out0: 7.75, out1: 8.5, swap: 8.7,
-    samp: 0.1, iod: 1.35, land: 1.75, spread: 1.95, blue: 2.5, rarr: 3.4
+    pan0: 1.95, pan1: 2.7, out0: 4.1, out1: 4.85, swap: 7.85,
+    samp: 0.1, iod: 1.45, land: 1.85, spread: 2.15, blue: 2.65, rarr: 3.35
   };
   const ROW = [188.5, 240.2];
   const WELL = [167.95, 186.4, 204.8, 223.2];
@@ -11,9 +11,9 @@
   const EL = { cx: 289.85, rx: 19.2, ry: 8.5 };
   // 아래 세 검사: 점 중심 x, 떨어뜨리는 시각, 시약 방울 색, [처음 색 → … → 결과 색], 색이 바뀌는 시각·길이
   const TEST = [
-    { name: 'dB', x: 93.5, drop: 5.05, dropC: '#5b86b5', cols: ['#efe7cf', '#5b86b5', '#7d9b55', '#cfa73c', '#b66b31'], c0: 5.25, cd: 1.35, heat: true },
-    { name: 'dV', x: 283.45, drop: 5.65, dropC: '#8fb3d6', cols: ['#efe7cf', '#8fb3d6', '#87599d'], c0: 5.85, cd: 0.9 },
-    { name: 'dS', x: 473.4, drop: 6.25, dropC: '#d0603a', cols: ['#efe7cf', '#e7a47e', '#bd4c53'], c0: 6.45, cd: 0.8 }
+    { name: 'dB', x: 93.5, drop: 5.0, dropC: '#5b86b5', cols: ['#efe7cf', '#5b86b5', '#7d9b55', '#cfa73c', '#b66b31'], c0: 5.2, cd: 1.3, heat: true },
+    { name: 'dV', x: 283.45, drop: 5.7, dropC: '#8fb3d6', cols: ['#efe7cf', '#8fb3d6', '#87599d'], c0: 5.9, cd: 0.9 },
+    { name: 'dS', x: 473.4, drop: 6.4, dropC: '#d0603a', cols: ['#efe7cf', '#e7a47e', '#bd4c53'], c0: 6.6, cd: 0.8 }
   ];
   const DY = 352.2;
   const DROP = 'M0 -4.4C1.5 -2.3 2.7 -0.6 2.7 0.9A2.7 2.7 0 0 1 -2.7 0.9C-2.7 -0.6 -1.5 -2.3 0 -4.4Z';
@@ -41,7 +41,7 @@
   }
 
   Motion.scene({
-    id: 'a03', duration: 9.4, fps: 30,
+    id: 'a03', duration: 8.4, fps: 30,
 
     setup(M) {
       const R = M.region, isPath = o => o.tag === 'path';
@@ -56,8 +56,8 @@
       ['w00', 'w01', 'w02', 'w03', 'w10', 'w11', 'w12', 'w13', 'ell0', 'ell1', 'ra0', 'ra1', 'dB', 'dV', 'dS']
         .forEach(n => M.show(n, T.swap, 0.12, 'fade'));
 
-      M.camera([{ t: 0, v: [200, 178, 350] }, { t: T.pan0, v: [200, 178, 350] }, { t: T.pan1, v: [430, 178, 350] },
-        { t: T.low0, v: [430, 178, 350] }, { t: T.low1, v: [300, 334, 540] }, { t: T.out0, v: [300, 334, 540] }, { t: T.out1, v: M.FULL }]);
+      M.camera([{ t: 0, v: [137.5, 195, 275] }, { t: T.pan0, v: [137.5, 195, 275] }, { t: T.pan1, v: [430, 190, 360] },
+        { t: T.out0, v: [430, 190, 360] }, { t: T.out1, v: M.FULL }]);
 
       S = { rows: [] };
       const defs = M.el('defs', {});
@@ -102,11 +102,11 @@
         const y = ROW[r];
         // 시험관 → 홈판: 같은 양씩 네 칸에 차례로 담는다
         WELL.forEach((x, i) => {
-          const t0 = T.samp + i * 0.24, s = (t - t0) * 120, path = (156 - 112) + (x - 156);
+          const t0 = T.samp + i * 0.18, s = (t - t0) * 150, path = (156 - 112) + (x - 156);
           const d = row.drops[i];
           if (s <= 0 || s >= path) d.style.opacity = 0;
           else { d.style.opacity = 1; d.setAttribute('cx', (112 + s).toFixed(2)); d.setAttribute('cy', y); }
-          row.wells[i].style.opacity = prog(t, t0 + path / 120 - 0.02, 0.15) * keep;
+          row.wells[i].style.opacity = prog(t, t0 + path / 150 - 0.02, 0.15) * keep;
         });
         // 넷째 칸에 아이오딘 용액을 똑같이 한 방울
         const fall = prog(t, T.iod, T.land - T.iod, ease.in);
@@ -117,12 +117,11 @@
         row.ring.style.opacity = t < T.land ? 0 : (1 - rg).toFixed(3);
         // 확대한 칸: 황갈색이 번지고, 밥물만 청람색으로 바뀐다
         const app = prog(t, T.land + 0.1, 0.25);
-        const sp = prog(t, T.spread, 0.55, ease.out);
+        const sp = prog(t, T.spread, 0.6, ease.out);
         const col = r === 0 ? mix(IOD, STARCH, prog(t, T.blue, 0.7, ease.io)) : IOD;
         row.ellFill.forEach(c => c.setAttribute('fill', SAMPLE[r]));
         row.blob.setAttribute('rx', (22 * sp).toFixed(2)); row.blob.setAttribute('ry', (11 * sp).toFixed(2));
         row.blob.setAttribute('fill', col);
-        row.ellG.setAttribute('transform', `translate(${(255 * (1 - app)).toFixed(2)} 0) scale(${(app * 0.0 + 1)})`);
         row.ellG.setAttribute('transform', `translate(${EL.cx} ${y}) scale(${(0.4 + 0.6 * ease.out(app)).toFixed(4)}) translate(${-EL.cx} ${-y})`);
         row.ellG.style.opacity = app * keep;
         // 관찰 → 해석 화살표
@@ -143,7 +142,7 @@
         let c = mix(d.cols[0], d.cols[1], mixIn);
         if (react > 0) c = ramp(d.cols.slice(1), react);
         q.cl.forEach(({ o, c: el }) => { if (o.hasFill) el.setAttribute('fill', c); if (o.hasStroke) el.setAttribute('stroke', c); });
-        q.g.style.opacity = prog(t, 4.6, 0.3) * keep;
+        q.g.style.opacity = keep;
         q.rings.forEach((ring, k) => {
           const ph = ((t - d.c0 - k * 0.33) / 1.0);
           const on = t > d.c0 && t < d.c0 + d.cd + 0.15 && ph > 0;

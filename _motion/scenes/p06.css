@@ -1,0 +1,4 @@
+#lvl{font-size:56px;gap:16px;border-color:#355f40;color:#253f42}
+#lvl b{font-weight:normal;font-size:66px;color:#9a6a16;min-width:66px;text-align:center}
+#lvl .bar{display:inline-block;width:150px;height:22px;border:2.5px solid #355f40;border-radius:12px;overflow:hidden;background:#fffdf8;flex:none}
+#lvl .bar i{display:block;height:100%;width:0;background:#7cc0b4}

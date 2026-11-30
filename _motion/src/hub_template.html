@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>과학 119 · 중2 과학 복습</title>
+<meta name="description" content="중2 과학 복습 입구. 한 단원씩 움직이는 개념으로 보고, Handy Note로 풀고, 빈칸 학습실로 채워요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="과학 119 · 중2 과학 복습">
+<meta property="og:description" content="한 단원씩 보고, 풀고, 채우는 중2 과학 복습 입구">
+<meta property="og:image" content="https://scienceisjo.github.io/moving-concepts/thumbs/e15.jpg">
+<meta property="og:url" content="{{BASE}}">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:"Hand";src:url(data:font/woff2;base64,{{FONT}}) format("woff2");font-display:swap}
+:root{--ink:#1d2326;--soft:#5a6569;--line:#cfd6d2;--grid:#edf1ee;--red:#c43d2f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Hand","Malgun Gothic",sans-serif;font-size:19px;line-height:1.45;
+  background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 18px 8px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;color:var(--soft)}
+h1{margin:16px 0 4px;font-weight:normal;font-size:64px;line-height:1}
+h1 .n{color:var(--red);margin-left:10px}
+.lead{margin:8px 0 16px;font-size:21px}
+.lead b{font-weight:normal;background:linear-gradient(transparent 58%,#f6d4c3 58%,#f6d4c3 92%,transparent 92%);padding:0 2px}
+.how{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px;color:var(--soft)}
+.how b{font-weight:normal;color:var(--ink)}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:720px){.units{grid-template-columns:1fr}h1{font-size:54px}}
+.unit{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 14px 12px;box-shadow:4px 5px 0 rgba(29,35,38,.12)}
+.unit h2{margin:0 0 10px;font-weight:normal;font-size:28px;line-height:1.15}
+.unit h2 span{background:linear-gradient(transparent 55%,var(--band) 55%,var(--band) 93%,transparent 93%);padding:0 4px}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr) 20px;align-items:center;gap:10px;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px 9px;background:#fff;transition:border-color .15s,background .15s}
+.step:hover{border-color:var(--u);background:#fafcfb}
+.step .k{color:var(--u);font-size:19px;text-align:center;border-right:1.5px solid var(--line);padding-right:8px}
+.step .t{font-size:20px;line-height:1.2}
+.step .t small{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.step svg{width:18px;height:18px;color:var(--u)}
+.pdf{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:16px;color:var(--soft);text-decoration:none;border-bottom:1.5px dashed var(--line)}
+.pdf:hover{color:var(--ink);border-color:var(--u)}
+.pdf svg{width:16px;height:16px}
+.note{margin:22px 0 0;font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>중2 과학</span><span>@science_is_jo</span></div>
+  <h1>과학<span class="n">119</span></h1>
+  <p class="lead">시험 전에 급할 때 오는 곳. 한 단원씩 <b>보고</b>, <b>풀고</b>, <b>채워요</b>.</p>
+  <ul class="how">
+    <li><b>보기</b> 움직이는 개념 카드로 그림부터 이해하기</li>
+    <li><b>풀기</b> Handy Note에서 틀린 설명 찾기</li>
+    <li><b>채우기</b> 빈칸 학습실에서 노트 빈칸 채우기</li>
+  </ul>
+  <main class="units" id="units"></main>
+  <p class="note">손글씨 단권화 PDF는 단원마다 아래쪽에서 받을 수 있어요. 인스타그램 @science_is_jo 에도 같은 카드가 올라가 있어요.</p>
+</div>
+
+<footer id="app-credit" style="width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: {{TODAY}}</span></footer>
+
+<script>
+"use strict";
+const D = {{DATA}};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10.5 5l5 5-5 5"/></svg>';
+const DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>';
+document.getElementById('units').innerHTML = D.units.map(u =>
+  `<article class="unit" style="--u:${u.ink};--band:${u.band}">` +
+  `<h2><span>${esc(u.roman + '. ' + u.name)}</span></h2><div class="steps">` +
+  u.steps.map(s => `<a class="step" href="${esc(s.href)}"><span class="k">${esc(s.k)}</span>` +
+    `<span class="t">${esc(s.name)}<small>${esc(s.sub)}</small></span>${ARROW}</a>`).join('') +
+  `</div>` + (u.pdf ? `<a class="pdf" href="${esc(u.pdf)}" target="_blank" rel="noopener">${DOWN}손글씨 단권화 PDF 받기</a>` : '') +
+  `</article>`).join('');
+</script>
+</body>
+</html>

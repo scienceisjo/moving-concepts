@@ -1,0 +1,5 @@
+#o2Legend{left:50%;top:962px;transform:translateX(-50%);flex-direction:column;align-items:flex-start;gap:10px;font-size:38px;padding:12px 24px 14px 20px}
+#o2Legend span{display:flex;align-items:center;gap:12px}
+#o2Legend i{display:block;width:30px;height:21px;border-radius:50%;flex:none}
+#o2Legend i.rich{background:#c85440}
+#o2Legend i.poor{background:#3e7096}
