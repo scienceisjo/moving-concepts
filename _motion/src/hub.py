@@ -30,8 +30,8 @@ PLANT_PDF = Path('C:/Users/user/Documents/Codex/2026-11-26/new-chat/outputs/생�
 # 학년 · 교과서 차례대로. handy = Handy Note 단원 id, recall = 빈칸 학습실 경로, pdf = 손글씨 단권화, grade = 학년(없으면 2)
 UNITS = [
     dict(key='t', grade=1, handy='solar', recall=None, pdf=GH + 'note-check/notes/solar.pdf',
-         extra=[dict(k='보기', name='태양계 3D 올인원 - 시험대비!', sub='3D로 돌려 보며 복습 · 개념 확인 72문제 · OX 40문제',
-                     href=GH + 'solar-system/10-3d-lab.html')],   # 2026-11-30 다른 갈래가 sci119 index.html 에 바로 넣은 것(c80a5eb)을 생성기로 옮김
+         extra=[dict(k='보기', name='태양계 3D 올인원 - 개념복습!', sub='3D로 돌려 보며 복습 · 개념 확인 72문제 · OX 40문제',
+                     href=GH + 'solar-system/10-3d-lab.html')],   # 2026-11-30 다른 갈래가 sci119 index.html 에 바로 넣은 것(c80a5eb)을 생성기로 옮김. 이름은 2026-12-02 「개념복습!」으로(0630527)
          meta=dict(roman='Ⅶ', name='태양계', ink='#2f5d8a', band='#cfe0f1')),   # 2026-11-30 중1 태양계(Handy Note 180문제, 애니메이션 단권화 총정리본 카드는 아직 없음)
     dict(key='p', handy=None, recall=None, pdf='pdf/plant.pdf'),
     dict(key='a', handy='anim', recall=None, pdf=GH + 'note-check/notes/animal.pdf'),
