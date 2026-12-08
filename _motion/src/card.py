@@ -153,16 +153,30 @@ def make(cid: str):
 
 
 def deck():
-    out = fitz.open()
+    """20장을 한 HTML 에 이어 붙여 크롬으로 한 번에 인쇄한다.
+    카드 PDF 를 이어 붙이면 장마다 글꼴이 따로 들어가 8 MB 가 넘는다(2026-11-30). 한 번에 찍으면 글꼴이 한 벌만 들어간다."""
+    svgs, missing = [], []
     for i in range(1, TOTAL + 1):
-        p = DECK / 'pdf' / f'a{i:02d}.pdf'
+        p = DECK / 'build' / f'a{i:02d}.svg'
         if not p.exists():
-            print('없음:', p.name)
+            missing.append(p.name)
             continue
-        out.insert_pdf(fitz.open(p))
-    dst = DECK / f'동물과에너지_카드_{out.page_count}장.pdf'
-    out.save(dst, garbage=3, deflate=True)
-    print(dst.name, out.page_count, '쪽', f'{dst.stat().st_size // 1024} KB')
+        svgs.append(p.read_text(encoding='utf-8'))
+    if missing:
+        print('없음:', ' '.join(missing))
+    html = DECK / 'build' / 'deck.html'
+    body = '\n'.join(f'<div class="pg">{s}</div>' for s in svgs)
+    page = WRAP.format(font=FONT.as_uri(), svg=body).replace(
+        '@media print{', '.pg{break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}\n@media print{')
+    html.write_text(page, encoding='utf-8')
+    dst = DECK / f'동물과에너지_카드_{len(svgs)}장.pdf'
+    raw = DECK / 'build' / 'deck_raw.pdf'
+    node('pdf', str(html), str(raw))
+    # 같은 객체를 합치고 객체 묶음으로 저장하면 조금 더 준다(2.6 → 2.3 MB). 굵은 글씨는 크롬이 Type3 그림 글꼴로 넣어서 이보다 줄이기 어렵다
+    # (굵은 글씨를 획으로 바꿔 찍어 보았더니 크롬이 1분 넘게 멈췄다).
+    doc = fitz.open(raw)
+    doc.save(dst, garbage=4, deflate=True, deflate_fonts=True, clean=True, use_objstms=1)
+    print(dst.name, doc.page_count, '쪽', f'{dst.stat().st_size // 1024} KB')
 
 
 if __name__ == '__main__':

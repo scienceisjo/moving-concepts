@@ -24,7 +24,8 @@
       // ── 나타나는 때
       M.keep('SCIENCE IS JO', '모눈 손글씨');
       M.showText('우리가 속한', 3.05, 0.45); M.showText('태양계도', 3.5, 0.4);
-      M.showText('기말고사', 4.3, 0.5); M.showText('별과', 4.45, 0.3); M.showText('우주', 4.7, 0.3, 'write', 0);
+      // 2026-12-08 표지 머리 줄 문구를 줄여 「중2 과학」만 남았다(사용자 요청)
+      M.showText('중2 과학', 4.3, 0.5); M.showText('별과', 4.45, 0.3); M.showText('우주', 4.7, 0.3, 'write', 0);
       show('ujuBand', 4.9, 0.01, 'fade'); show('rule', 5.05, 0.35, 'draw');
       M.showText('그림으로 연결하는', 5.1, 0.45);
       M.writeRest(5.25, 6.0);
